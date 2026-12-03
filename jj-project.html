@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JJ Birdies — Fly, Birdie.</title>
+<meta name="description" content="지완이와 지석이가 버디를 할 때마다 자신의 용돈으로 기부하는 프로젝트, JJ Birdies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Serif+KR:wght@600;700;900&family=Noto+Sans+KR:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============ 토큰 (스카이 + 네이비) ============ */
+:root{
+  --bg:#DCE8ED; --bg-2:#CFE0E7; --card:#FFFFFF;
+  --navy:#0F1F2C; --ink:#0F1F2C; --ink-soft:#3d5666;
+  --teal:#1F6673; --teal-soft:#CBE3E8;
+  --gold:#B9822A; --gold-bg:#F5D89A; --gold-text:#5c4110;
+  --line:rgba(15,31,44,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Noto Sans KR',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3{font-family:'Noto Serif KR',serif;}
+.eyebrow{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-weight:500;
+  letter-spacing:.03em;
+  color:var(--teal);
+}
+.mono{font-family:'Space Mono',monospace;}
+a{color:inherit;}
+.ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;flex:none;}
+.trophy-row .ic{width:20px;height:20px;color:var(--gold);margin:2px;}
+.btn .ic{margin-right:8px;}
+.trophy-cap .ic{margin-right:6px;color:var(--gold);}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px;}
+section{position:relative;}
+
+/* 스크롤 리빌 */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease, transform .8s ease;}
+.reveal.show{opacity:1;transform:none;}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none;}
+  html{scroll-behavior:auto;}
+}
+
+/* ============ 히어로 ============ */
+.hero{
+  min-height:100svh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:80px 24px 60px;
+  background:var(--bg);
+  text-align:center;
+}
+.hero-mark{
+  font-family:'Fraunces',serif;font-style:italic;font-weight:500;
+  font-size:13px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:22px;
+}
+.hero h1{
+  font-size:clamp(38px,8vw,72px);font-weight:900;line-height:1.15;
+  color:var(--navy);margin-bottom:20px;
+}
+.hero h1 em{
+  font-style:normal;color:var(--teal);
+  border-bottom:3px solid var(--gold);
+}
+.hero p{
+  font-size:clamp(15px,2.4vw,18px);color:var(--ink-soft);
+  max-width:520px;margin:0 auto;line-height:1.75;
+}
+.hero-tag{
+  margin-top:34px;display:inline-flex;gap:10px;align-items:center;
+  font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.04em;
+  color:var(--teal);border:1px solid var(--line);
+  padding:9px 18px;border-radius:99px;background:var(--card);
+}
+.hero-tag span.dot{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block;}
+.scroll-cue{
+  position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+  font-size:11px;color:var(--ink-soft);letter-spacing:.1em;
+}
+
+/* ============ 스토리 ============ */
+.story{padding:110px 0;background:var(--card);}
+.story-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:56px;align-items:start;}
+@media (max-width:720px){.story-grid{grid-template-columns:1fr;gap:32px;}}
+.story h2{font-size:clamp(26px,4vw,34px);line-height:1.4;color:var(--navy);}
+.story-body p{
+  font-size:15.5px;line-height:1.95;color:var(--ink-soft);margin-bottom:18px;
+}
+.story-body p:last-child{margin-bottom:0;}
+.pull{
+  margin-top:26px;padding-left:20px;border-left:2px solid var(--teal);
+  font-family:'Noto Serif KR',serif;font-size:17px;line-height:1.7;
+  color:var(--navy);font-weight:600;
+}
+.pull small{
+  display:block;margin-top:10px;font-family:'Noto Sans KR',sans-serif;
+  font-weight:400;font-size:12px;color:var(--ink-soft);
+}
+.story-photo{width:100%;border-radius:10px;display:block;margin-top:28px;border:1px solid var(--line);}
+.story-photo-cap{font-size:12px;color:var(--ink-soft);margin-top:10px;letter-spacing:.02em;}
+.story-photos-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px;}
+@media (max-width:560px){.story-photos-grid{grid-template-columns:1fr;}}
+.story-photos-grid .story-photo{margin-top:0;height:100%;object-fit:cover;aspect-ratio:4/5;}
+.year-timeline-t{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:40px 0 14px;font-weight:700;}
+.year-timeline{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;}
+.year-item img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;border:1px solid var(--line);}
+.year-item .year-label{font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:var(--navy);margin-top:6px;text-align:center;}
+.photo-slot{
+  border:1px dashed var(--line);border-radius:10px;background:var(--bg-2);
+  display:flex;align-items:center;justify-content:center;color:var(--ink-soft);
+  font-size:12px;text-align:center;line-height:1.6;
+}
+.hero-photo-slot{aspect-ratio:3/4;max-width:340px;margin:32px auto 0;}
+.hero-photo-slot img{width:100%;height:100%;object-fit:cover;border-radius:10px;}
+.hero-gallery{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  max-width:640px;margin:32px auto 0;
+}
+@media (max-width:640px){.hero-gallery{grid-template-columns:1fr;max-width:340px;}}
+.hero-gallery-item img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;border:1px solid var(--line);}
+.hero-gallery-item .cap{font-size:11.5px;color:var(--ink-soft);margin-top:8px;text-align:center;line-height:1.5;}
+.avatar-slot{width:88px;height:88px;border-radius:50%;margin:0 auto 16px;}
+
+.year-item{cursor:pointer;}
+.pic-ov{position:fixed;inset:0;background:rgba(15,31,44,.75);display:flex;align-items:center;justify-content:center;padding:20px;z-index:300;}
+.pic-ov[hidden]{display:none;}
+.pic-card{background:#fff;border-radius:14px;max-width:380px;width:100%;overflow:hidden;position:relative;}
+.pic-card img{width:100%;max-height:60vh;object-fit:cover;display:block;}
+.pic-card .cap{padding:16px 18px 20px;}
+.pic-card .cap b{display:block;font-family:'Space Mono',monospace;font-size:18px;color:var(--teal);margin-bottom:6px;}
+.pic-card .cap span{font-size:14.5px;line-height:1.6;color:var(--ink);}
+.pic-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.92);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;}
+/* ============ 룰: 스코어카드 ============ */
+.rules{padding:110px 0;background:var(--bg-2);color:var(--ink);}
+.rules .section-head{text-align:center;max-width:600px;margin:0 auto 56px;}
+.rules h2{font-size:clamp(26px,4vw,34px);margin-top:10px;color:var(--navy);}
+.rule-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+@media (max-width:900px){.rule-cards{grid-template-columns:1fr 1fr;}}
+@media (max-width:520px){.rule-cards{grid-template-columns:1fr;}}
+.rule-card{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:26px 22px;position:relative;
+}
+.rule-card .par{
+  font-family:'Space Mono',monospace;font-size:11px;color:var(--ink-soft);
+  letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px;
+}
+.rule-card h3{font-size:20px;margin-bottom:10px;color:var(--navy);}
+.rule-card p{font-size:13.5px;line-height:1.7;color:var(--ink-soft);}
+.rule-card .amt{
+  margin-top:16px;font-family:'Space Mono',monospace;font-size:22px;font-weight:700;
+  color:var(--teal);
+}
+.rule-card .amt.tbd{font-size:14px;color:var(--ink-soft);font-weight:400;letter-spacing:.02em;}
+.rule-card.eagle .amt{color:var(--teal);}
+.rule-card.win .amt{color:var(--teal);}
+
+/* ============ 트래커 ============ */
+.tracker{padding:110px 0;background:var(--card);}
+.tracker .section-head{text-align:center;max-width:600px;margin:0 auto 20px;}
+.tracker h2{font-size:clamp(26px,4vw,34px);color:var(--navy);margin-top:10px;}
+.tracker .note{
+  text-align:center;font-size:13.5px;color:var(--ink-soft);
+  max-width:460px;margin:0 auto 56px;line-height:1.7;
+}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:60px;}
+@media (max-width:640px){.stat-row{grid-template-columns:1fr;}}
+.stat{
+  border:1px solid var(--line);border-radius:8px;padding:22px 20px;text-align:center;
+  background:var(--bg-2);
+}
+.stat .num{font-family:'Space Mono',monospace;font-size:34px;font-weight:700;color:var(--navy);}
+.stat .lbl{font-size:12px;color:var(--ink-soft);margin-top:6px;letter-spacing:.03em;}
+.trophy-row{font-size:22px;line-height:1.6;max-width:520px;margin:0 auto 6px;letter-spacing:2px;}
+.trophy-cap{font-size:12px;color:var(--ink-soft);margin-bottom:20px;letter-spacing:.03em;}
+.stat-big{background:var(--bg-2);border-radius:16px;padding:1.75rem 1.25rem;margin-bottom:12px;}
+.stat-big .lbl{font-size:13px;color:var(--ink-soft);margin-bottom:6px;}
+.stat-big .num{font-family:'Space Mono',monospace;font-size:44px;font-weight:700;color:var(--navy);}
+.stat-small{background:var(--teal-soft);border-radius:12px;padding:1.1rem 1.25rem;margin-bottom:30px;cursor:pointer;}
+.stat-small .lbl{font-size:13px;color:var(--ink-soft);margin-bottom:6px;}
+.stat-small .num{font-family:'Space Mono',monospace;font-size:26px;font-weight:700;color:var(--navy);}
+.year-row{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-top:1px solid var(--line);color:var(--ink-soft);}
+.year-row:first-child{border-top:1px solid var(--line);margin-top:10px;}
+.year-row span:last-child{font-family:'Space Mono',monospace;color:var(--navy);font-weight:700;}
+
+/* 스코어카드 스트립 (시그니처 요소) */
+.scorecard-label{
+  display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;
+  font-family:'Space Mono',monospace;font-size:11px;color:var(--ink-soft);letter-spacing:.06em;
+}
+.scorecard{
+  display:grid;grid-template-columns:repeat(9,1fr);gap:6px;
+  overflow-x:auto;padding-bottom:6px;
+}
+@media (max-width:720px){.scorecard{grid-template-columns:repeat(9,44px);}}
+.hole{
+  aspect-ratio:1/1.15;border-radius:5px;border:1px solid var(--line);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  background:var(--bg-2);transition:transform .25s ease, background .25s ease;
+  cursor:default;
+}
+.hole .h-num{font-family:'Space Mono',monospace;font-size:10px;color:var(--ink-soft);}
+.hole .h-mark{font-size:16px;line-height:1;color:var(--line);}
+.hole.birdie{background:var(--teal-soft);border-color:var(--teal);}
+.hole.birdie .h-mark{color:var(--teal);}
+.hole.eagle{background:var(--gold-bg);border-color:var(--gold);}
+.hole.eagle .h-mark{color:var(--gold-text);}
+.hole:hover{transform:translateY(-3px);}
+.scorecard-caption{
+  margin-top:16px;font-size:12px;color:var(--ink-soft);text-align:center;line-height:1.6;
+}
+
+/* ============ 기부처 ============ */
+.cause{padding:110px 0;background:var(--bg-2);text-align:center;}
+.cause .section-head{max-width:560px;margin:0 auto;}
+.cause h2{font-size:clamp(26px,4vw,34px);color:var(--navy);margin:10px 0 20px;}
+.cause p{font-size:14.5px;line-height:1.85;color:var(--ink-soft);}
+.cause-badge{
+  display:inline-block;margin-top:28px;padding:10px 22px;border:1px dashed var(--line);
+  border-radius:99px;font-family:'Space Mono',monospace;font-size:12px;color:var(--teal);
+  background:var(--card);
+}
+.cause-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:36px;max-width:640px;margin-left:auto;margin-right:auto;}
+@media (max-width:560px){.cause-photos{grid-template-columns:1fr 1fr;}}
+.cause-photos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;border:1px solid var(--line);}
+
+/* ============ 참여 ============ */
+.join{padding:110px 0 130px;background:var(--card);text-align:center;}
+.join .section-head{max-width:560px;margin:0 auto;}
+.join h2{font-size:clamp(26px,4vw,34px);margin:10px 0 18px;color:var(--navy);}
+.join p{font-size:14.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:34px;}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn{
+  font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:14px;
+  padding:15px 28px;border-radius:8px;text-decoration:none;display:inline-block;
+  transition:transform .2s ease;
+}
+.btn:hover{transform:translateY(-2px);}
+.btn.primary{background:var(--navy);color:#fff;}
+.btn.ghost{background:transparent;border:1.5px solid var(--navy);color:var(--navy);}
+.hashtags{margin-top:30px;font-family:'Space Mono',monospace;font-size:12.5px;color:var(--ink-soft);}
+
+/* ============ 형제 소개 & 푸터 ============ */
+.brothers{padding:90px 0;background:var(--bg-2);}
+.b-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+@media (max-width:640px){.b-grid{grid-template-columns:1fr;}}
+.b-card{
+  border:1px solid var(--line);border-radius:10px;padding:30px 26px;
+  background:var(--card);
+}
+.b-card .role{font-family:'Space Mono',monospace;font-size:11px;color:var(--teal);letter-spacing:.06em;margin-bottom:12px;}
+.b-card h3{font-size:24px;color:var(--navy);margin-bottom:10px;}
+.b-card p{font-size:13.5px;line-height:1.75;color:var(--ink-soft);}
+
+footer{padding:50px 24px;text-align:center;background:var(--navy);}
+footer .foot-mark{font-family:'Fraunces',serif;font-style:italic;color:var(--gold-bg);font-size:14px;margin-bottom:8px;}
+footer .foot-sub{font-size:12px;color:rgba(244,248,250,.6);}
+
+/* 언어 스위처 (고정) */
+.langbar-fixed{
+  position:fixed;top:14px;right:14px;z-index:200;display:flex;gap:4px;
+  background:var(--card);box-shadow:0 1px 4px rgba(27,42,56,.15);
+  padding:5px;border-radius:99px;border:1px solid var(--line);
+}
+.langbar-fixed button{
+  font-family:'Space Mono',monospace;font-size:10.5px;background:transparent;border:none;
+  color:var(--ink-soft);padding:5px 10px;border-radius:99px;cursor:pointer;
+}
+.langbar-fixed button.on{background:var(--teal);color:#fff;font-weight:700;}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+</defs></svg>
+
+<div class="langbar-fixed">
+  <button data-lang="ko" onclick="setLang('ko')">한국어</button>
+  <button data-lang="en" onclick="setLang('en')">EN</button>
+  <button data-lang="zh" onclick="setLang('zh')">中文</button>
+</div>
+
+<!-- ============ 히어로 ============ -->
+<section class="hero">
+  <div class="hero-mark">Jiwan &amp; Jiseok — Since 2026</div>
+  <img src="jj-logo.png" alt="Fly, Birdie." style="max-width:420px;width:90%;height:auto;margin:0 auto 8px;display:block;">
+  <p id="heroPara">제가 버디를 잡을 때마다,<br>
+  제 용돈에서 스스로 기부합니다.<br>
+  성적을 위한 골프가 아니라, 나눔을 위한 골프.<br>
+  JJ Birdies는 그렇게 시작됐어요.</p>
+  <div class="hero-tag"><span class="dot"></span> JJ BIRDIES · FLY, BIRDIE.</div>
+  <div class="hero-gallery">
+    <div class="hero-gallery-item">
+      <img id="heroPhotoImg" src="jj-hero-photo.jpg" alt="지완이, AJGA 주니어 골프 대회에서">
+      <div class="cap" id="heroCap1">첫 AJGA 대회에 출전했을 때 (2026)</div>
+    </div>
+    <div class="hero-gallery-item">
+      <img src="jj-hero-2.jpg" alt="지완이, US Kids Golf 월드 챔피언십에서">
+      <div class="cap" id="heroCap2">US Kids Golf 월드 챔피언십에 초청받아서, 파인허스트에서 (2022)</div>
+    </div>
+    <div class="hero-gallery-item">
+      <img src="jj-hero-3.jpg" alt="지완이, 아빠, 지석이가 같은 대회에서">
+      <div class="cap" id="heroCap3">첫 US Kids Golf 월드 챔피언십, 아빠·지석이와 함께 (2022)</div>
+    </div>
+  </div>
+  <div class="scroll-cue">↓ scroll</div>
+</section>
+
+<!-- ============ 스토리 ============ -->
+<section class="story">
+  <div class="wrap story-grid">
+    <div class="reveal">
+      <div class="eyebrow" style="color:var(--teal);margin-bottom:14px;display:block;">Why we started</div>
+      <h2 id="storyH2">골프가<br>가르쳐준 것</h2>
+    </div>
+    <div class="story-body reveal">
+      <p id="storyP1">저는 초등학교에 들어가기 전인 2018년부터 지금까지 봉사를 해오고 있어요.<br>
+      홈리스 분들을 위해 아침을 만들고, 나무를 심고, 해변을 청소하고, 알츠하이머를 앓는 어르신들 곁을 지켰어요.<br>
+      대통령 봉사상도 여러 번 받을 만큼 오래 이어온 일이었지만, 사실 그땐 부모님이 하자고 하셔서 따라간 거였어요.</p>
+      <p id="storyP2">그런데 이상하게도, 제가 가장 오래 해온 골프만큼은 한 번도 그렇지 않았어요.<br>
+      성적, 순위 — 여느 또래들처럼 저도 그랬어요. 결국 다 저 한 사람을 향한 숫자였고, 누군가를 위해 친 적은 없었죠.</p>
+      <p id="storyP3">고등학생이 되면서, 처음으로 그게 마음에 걸렸어요.<br>
+      남을 돕는 법은 이미 오래전부터 배워왔는데, 정작 제가 제일 잘하는 일에는 그 마음을 한 번도 담아본 적이 없더라고요.<br>
+      그래서 이번엔 누가 시켜서가 아니라, 제가 스스로 방법을 찾아보기로 했어요.<br>
+      버디를 할 때마다 제 용돈에서 정해진 금액을 기부하는 것, 그게 제가 찾은 답이었어요.</p>
+      <p id="storyP4">동생 지석이에게도 같이 하자고 했어요.<br>
+      늘 같이 봉사해온 동생이라, 이번에도 망설임 없이 함께해줬고요.<br>
+      형은 그린 위에서, 동생은 그 옆에서 — 서로 다른 자리에서 하나의 마음을 만들어가는 프로젝트, 그게 JJ Birdies예요.</p>
+      <div class="pull">
+        <span id="pullQuote">"그동안 부모님 도움으로 세상을 도왔다면, 이제는 제 스스로 도와보고 싶어요."</span>
+        <small>— Jiwan</small>
+      </div>
+      <div class="story-photos-grid">
+        <div>
+          <img class="story-photo" id="golfStartImg" src="jj-golf-start.jpg" alt="지완이가 골프를 처음 시작했을 때">
+          <div class="story-photo-cap" id="photoCap1">골프를 처음 시작했을 때</div>
+        </div>
+        <div>
+          <img class="story-photo" id="storyPhotoImg" src="jj-story-photo.jpg" alt="지완이의 봉사활동 기록">
+          <div class="story-photo-cap" id="photoCap2">초등학교 입학 전부터 이어온 봉사의 기록들</div>
+        </div>
+      </div>
+      <div class="year-timeline-t" id="yearTimelineT">연도별 기록</div>
+      <div class="year-timeline">
+        <div class="year-item">
+          <img src="jj-year-2018.jpg" alt="2018년 나무 심기">
+          <div class="year-label">2018</div>
+        </div>
+        <div class="year-item">
+          <img src="jj-year-2019.jpg" alt="2019년 급식 봉사">
+          <div class="year-label">2019</div>
+        </div>
+        <div class="year-item">
+          <img src="jj-year-2020.jpg" alt="2020년 지석이와 정원 정리">
+          <div class="year-label">2020</div>
+        </div>
+        <div class="year-item">
+          <img src="jj-year-2021.jpg" alt="2021년 강가 정화 활동">
+          <div class="year-label">2021</div>
+        </div>
+        <div class="year-item">
+          <img src="jj-year-2022.jpg" alt="2022년 대통령 봉사상 수상">
+          <div class="year-label">2022</div>
+        </div>
+        <div class="year-item">
+          <img src="jj-year-2023.jpg" alt="2023년 지석이와 나무 심기">
+          <div class="year-label">2023</div>
+        </div>
+        <div class="year-item">
+          <img src="jj-year-2024.jpg" alt="2024년 알츠하이머 협회 봉사">
+          <div class="year-label">2024</div>
+        </div>
+        <div class="year-item">
+          <img src="jj-year-2025.jpg" alt="2025년 공원 청소">
+          <div class="year-label">2025</div>
+        </div>
+        <div class="year-item">
+          <img src="jj-year-2026.jpg" alt="2026년 봉사 시상식">
+          <div class="year-label">2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 룰 (스코어카드) ============ -->
+<section class="rules">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">The Rules</div>
+      <h2 id="rulesH2">버디 하나, 마음 하나</h2>
+    </div>
+    <div class="rule-cards reveal">
+      <div class="rule-card">
+        <div class="par">HOLE · BIRDIE</div>
+        <h3 id="ruleBirdieTitle">버디</h3>
+        <p id="ruleBirdieDesc">한 홀에서 파보다 한 타 적게 치면, 그 순간의 기쁨을 기부로 나눕니다.</p>
+        <div class="amt" id="ruleBirdieAmt">$5</div>
+      </div>
+      <div class="rule-card eagle">
+        <div class="par">HOLE · EAGLE+</div>
+        <h3 id="ruleEagleTitle">이글 이상</h3>
+        <p id="ruleEagleDesc">더 특별한 순간에는, 더 큰 마음을 담습니다. 버디보다 많은 금액을 기부해요.</p>
+        <div class="amt" id="ruleEagleAmt">$20</div>
+      </div>
+      <div class="rule-card">
+        <div class="par">HOLE · ACE</div>
+        <h3 id="ruleAceTitle">홀인원</h3>
+        <p id="ruleAceDesc">평생 몇 번 없을 순간이니까요. 홀인원을 하면 특별히 큰 기부를 약속합니다.</p>
+        <div class="amt" id="ruleAceAmt">$100</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 트래커 ============ -->
+<section class="tracker">
+  <div class="wrap" style="text-align:center;">
+    <div class="eyebrow">Season Tracker</div>
+    <div class="trophy-row" id="trophyRow"></div>
+    <p class="trophy-cap" id="trophyCap" style="margin-bottom:6px;">통산 15승</p>
+    <p class="trophy-cap" id="trophySubCap"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg>JJ Birdies는 2026년부터 시작됩니다</p>
+    <h2 id="trackerH2">지금까지의 기록</h2>
+    <p class="note reveal" id="trackerNote">버디 하나하나가 쌓여서, 실시간으로 기록되고 있어요.</p>
+
+    <div style="max-width:340px;margin:0 auto;">
+      <div class="stat-big reveal">
+        <div class="lbl" id="statPotLbl">2026년 기부 적립금</div>
+        <div class="num" id="statPot">$0</div>
+      </div>
+      <div class="stat-small reveal" id="statLifetimeBox" style="cursor:pointer;">
+        <div class="lbl" id="statLifetimeLbl">총 누적 기부액</div>
+        <div class="num" id="statLifetime">$0</div>
+        <div id="yearBreakdown" style="display:none;"></div>
+      </div>
+    </div>
+
+    <a href="./" class="btn primary" id="trackerLink">실시간 기록 전체 보기 →</a>
+  </div>
+</section>
+
+<!-- ============ 기부처 ============ -->
+<section class="cause">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow" style="color:var(--teal);">Where it goes</div>
+      <h2 id="causeH2">기부처는 함께 정해요</h2>
+      <p id="causeP">제가 후보를 제안하고, 부모님과 주변 멘토들과 상의한 뒤 최종 결정해요.<br>
+      정해지는 대로 이곳에서 소개할게요.</p>
+      <div class="cause-badge" id="causeBadge">기부처 공개 예정</div>
+      <div class="cause-photos">
+        <img src="jj-cause-1.jpg" alt="지완이와 지석이의 봉사활동">
+        <img src="jj-cause-2.jpg" alt="지완이와 지석이의 봉사활동">
+        <img src="jj-cause-3.jpg" alt="지완이와 지석이의 봉사활동">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 형제 소개 ============ -->
+<section class="brothers">
+  <div class="wrap">
+    <div class="b-grid">
+      <div class="b-card reveal">
+        <div class="photo-slot avatar-slot"><img id="jiwanAvatarImg" src="jiwan_avatar_test.jpg" alt="지완" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+        <div class="role">HOLE PLAYER</div>
+        <h3 id="jiwanName">지완</h3>
+        <p id="jiwanDesc">고등학교에 올라가면서 골프에 대해 여러 시각으로 생각해보게 됐어요. 스코어보다 스코어가 만드는 의미를 먼저 생각하는 골프를 하려고 합니다.</p>
+      </div>
+      <div class="b-card reveal">
+        <div class="photo-slot avatar-slot"><img id="jiseokAvatarImg" src="jiseok_avatar_test.jpg" alt="지석" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+        <div class="role">STORYTELLER</div>
+        <h3 id="jiseokName">지석</h3>
+        <p id="jiseokDesc">형의 라운드를 기록하고, 이 프로젝트를 사람들에게 알리는 일을 맡고 있어요. 콘텐츠와 홍보로 형의 버디를 더 멀리 전합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 참여 ============ -->
+<section class="join">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Join in</div>
+      <h2 id="joinH2">같이 응원해주세요</h2>
+      <p id="joinP">인스타그램을 팔로우하면 제 라운드와 기부 소식을 가장 먼저 볼 수 있어요.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://www.instagram.com/jiwanyoongolf1/" target="_blank" rel="noopener" id="igLink"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg>인스타그램 팔로우</a>
+      </div>
+      <div class="hashtags">#JJBirdies &nbsp;#FlyBirdie</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-mark">JJ Birdies</div>
+  <div class="foot-sub">Jiwan &amp; Jiseok · Fly, Birdie.</div>
+</footer>
+
+<div class="pic-ov" id="picOv" hidden role="dialog" aria-modal="true">
+  <div class="pic-card">
+    <button type="button" class="pic-x" id="picX" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <img id="picImg" src="" alt="">
+    <div class="cap"><b id="picYear"></b><span id="picTxt"></span></div>
+  </div>
+</div>
+<script>
+/* ============================================================
+   편집 가이드 (안디님 확인용)
+   - 버디/이글 기부 금액 정해지면: .rule-card .amt 의 텍스트 (LANG의 ruleBirdieAmt 등도 같이 수정)
+   - 기부처 정해지면: causeH2/causeP/causeBadge 문구 교체
+   - 인스타 링크: #igLink 의 href 교체 (실제 계정 주소로 이미 연결됨)
+   - 숫자는 지완이 입력 페이지(jj-admin.html)에 넣은 기록에서 자동으로 계산돼요
+   ============================================================ */
+
+var ICON_CAM = '<svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg>';
+var CAM = ICON_CAM;
+var HEART = '<svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg>';
+var TROPHY = '<svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg>';
+var LANG = {
+  ko: {
+    heroPara: '제가 버디를 잡을 때마다,<br>제 용돈에서 스스로 기부합니다.<br>성적을 위한 골프가 아니라, 나눔을 위한 골프.<br>JJ Birdies는 그렇게 시작됐어요.',
+    storyH2: '골프가<br>가르쳐준 것',
+    storyP1: '저는 초등학교에 들어가기 전인 2018년부터 지금까지 봉사를 해오고 있어요.<br>홈리스 분들을 위해 아침을 만들고, 나무를 심고, 해변을 청소하고, 알츠하이머를 앓는 어르신들 곁을 지켰어요.<br>대통령 봉사상도 여러 번 받을 만큼 오래 이어온 일이었지만, 사실 그땐 부모님이 하자고 하셔서 따라간 거였어요.',
+    storyP2: '그런데 이상하게도, 제가 가장 오래 해온 골프만큼은 한 번도 그렇지 않았어요.<br>성적, 순위 — 여느 또래들처럼 저도 그랬어요. 결국 다 저 한 사람을 향한 숫자였고, 누군가를 위해 친 적은 없었죠.',
+    storyP3: '고등학생이 되면서, 처음으로 그게 마음에 걸렸어요.<br>남을 돕는 법은 이미 오래전부터 배워왔는데, 정작 제가 제일 잘하는 일에는 그 마음을 한 번도 담아본 적이 없더라고요.<br>그래서 이번엔 누가 시켜서가 아니라, 제가 스스로 방법을 찾아보기로 했어요.<br>버디를 할 때마다 제 용돈에서 정해진 금액을 기부하는 것, 그게 제가 찾은 답이었어요.',
+    storyP4: '동생 지석이에게도 같이 하자고 했어요.<br>늘 같이 봉사해온 동생이라, 이번에도 망설임 없이 함께해줬고요.<br>형은 그린 위에서, 동생은 그 옆에서 — 서로 다른 자리에서 하나의 마음을 만들어가는 프로젝트, 그게 JJ Birdies예요.',
+    pullQuote: '"그동안 부모님 도움으로 세상을 도왔다면, 이제는 제 스스로 도와보고 싶어요."',
+    photoCap1: '골프를 처음 시작했을 때',
+    photoCap2: '초등학교 입학 전부터 이어온 봉사의 기록들',
+    yearTimelineT: '연도별 기록',
+    rulesH2: '버디 하나, 마음 하나',
+    ruleBirdieTitle: '버디', ruleBirdieDesc: '한 홀에서 파보다 한 타 적게 치면, 그 순간의 기쁨을 기부로 나눕니다.', ruleBirdieAmt: '$5',
+    ruleEagleTitle: '이글 이상', ruleEagleDesc: '더 특별한 순간에는, 더 큰 마음을 담습니다. 버디보다 많은 금액을 기부해요.', ruleEagleAmt: '$20',
+    ruleAceTitle: '홀인원', ruleAceDesc: '평생 몇 번 없을 순간이니까요. 홀인원을 하면 특별히 큰 기부를 약속합니다.', ruleAceAmt: '$100',
+    trackerH2: '지금까지의 기록',
+    trackerNote: '버디 하나하나가 쌓여서, 실시간으로 기록되고 있어요.',
+    statPotLbl: '{year}년 기부 적립금', statLifetimeLbl: '총 누적 기부액',
+    trackerLink: '실시간 기록 전체 보기 →',
+    causeH2: '기부처는 함께 정해요',
+    causeP: '제가 후보를 제안하고, 부모님과 주변 멘토들과 상의한 뒤 최종 결정해요.<br>정해지는 대로 이곳에서 소개할게요.',
+    causeBadge: '기부처 공개 예정',
+    jiwanName: '지완', jiseokName: '지석',
+    jiwanDesc: '고등학교에 올라가면서 골프에 대해 여러 시각으로 생각해보게 됐어요. 스코어보다 스코어가 만드는 의미를 먼저 생각하는 골프를 하려고 합니다.',
+    jiseokDesc: '형의 라운드를 기록하고, 이 프로젝트를 사람들에게 알리는 일을 맡고 있어요. 콘텐츠와 홍보로 형의 버디를 더 멀리 전합니다.',
+    joinH2: '같이 응원해주세요',
+    joinP: '인스타그램을 팔로우하면 제 라운드와 기부 소식을 가장 먼저 볼 수 있어요.',
+    igLink: CAM + '인스타그램 팔로우',
+    altHero: '지완이, AJGA 주니어 골프 대회에서', altGolfStart: '지완이가 골프를 처음 시작했을 때',
+    altStory: '지완이의 봉사활동 기록', altJiwan: '지완', altJiseok: '지석',
+    heroCap1: '첫 AJGA 대회에 출전했을 때 (2026)',
+    heroCap2: 'US Kids Golf 월드 챔피언십에 초청받아서, 파인허스트에서 (2022)',
+    heroCap3: '첫 US Kids Golf 월드 챔피언십, 아빠·지석이와 함께 (2022)',
+  },
+  en: {
+    heroPara: "Every time I make a birdie,<br>I donate from my own allowance.<br>Not golf for the score, but golf for giving.<br>That's how JJ Birdies began.",
+    storyH2: 'What golf<br>taught me',
+    storyP1: "I've been volunteering since 2018, before I even started elementary school.<br>Making breakfast for people experiencing homelessness, planting trees, cleaning beaches, sitting with elders living with Alzheimer's.<br>I did it for so long that I earned the President's Volunteer Service Award more than once — but back then, I just went along because my parents asked me to.",
+    storyP2: "But strangely, golf — the thing I'd done longest of all — was never like that.<br>Scores, rankings — same as any kid my age. In the end, every number pointed back to me, and I never once played for someone else.",
+    storyP3: "When I became a high schooler, it started to bother me for the first time.<br>I'd already learned how to help others long ago, yet I'd never once brought that into the thing I'm best at.<br>So this time, not because someone told me to, I decided to find my own way.<br>Donating a set amount from my own allowance every time I make a birdie — that was the answer I found.",
+    storyP4: "I asked my younger brother Jiseok to join me.<br>He's volunteered alongside me all this time, so he said yes without hesitation.<br>One brother on the green, the other right beside it — a project where we build one shared purpose, each in his own way. That's JJ Birdies.",
+    pullQuote: '"Until now, I helped the world with my parents\' support. Now, I want to try doing it on my own."',
+    photoCap1: 'When I first started golf',
+    photoCap2: 'A record of service that began before elementary school',
+    yearTimelineT: 'Year by year',
+    rulesH2: 'One birdie, one gift',
+    ruleBirdieTitle: 'Birdie', ruleBirdieDesc: 'When I finish a hole one stroke under par, I share that moment of joy through a donation.', ruleBirdieAmt: '$5',
+    ruleEagleTitle: 'Eagle & up', ruleEagleDesc: 'For rarer moments, I put in a little more heart — donating more than a birdie.', ruleEagleAmt: '$20',
+    ruleAceTitle: 'Hole-in-one', ruleAceDesc: 'A moment that might happen only a few times in a lifetime. A hole-in-one comes with an especially big donation.', ruleAceAmt: '$100',
+    trackerH2: 'The record so far',
+    trackerNote: "Every birdie adds up here, updated in real time.",
+    statPotLbl: '{year} donations', statLifetimeLbl: 'Total lifetime donated',
+    trackerLink: 'See the full live tracker →',
+    causeH2: 'Choosing where it goes, together',
+    causeP: "I propose candidates, then make the final decision after talking it over with my parents and mentors.<br>I'll introduce it here as soon as it's decided.",
+    causeBadge: 'Recipient announcement coming soon',
+    jiwanName: 'Jiwan', jiseokName: 'Jiseok',
+    jiwanDesc: "Getting to high school made him start seeing golf from a few different angles. He's trying to play golf that thinks about meaning before score.",
+    jiseokDesc: "Records his brother's rounds and helps spread the word about this project. Through content and outreach, he carries his brother's birdies further.",
+    joinH2: 'Cheer us on',
+    joinP: "Follow on Instagram to be the first to see my rounds and donation updates.",
+    igLink: CAM + 'Follow on Instagram',
+    altHero: 'Jiwan at an AJGA junior golf tournament', altGolfStart: 'When Jiwan first started golf',
+    altStory: "Jiwan's volunteer record", altJiwan: 'Jiwan', altJiseok: 'Jiseok',
+    heroCap1: 'Competing in his first AJGA tournament (2026)',
+    heroCap2: 'Invited to the US Kids Golf World Championship, at Pinehurst (2022)',
+    heroCap3: 'Same tournament, with Dad and Jiseok (2022)',
+  },
+  zh: {
+    heroPara: '每当我打出一个小鸟球，<br>我都会从自己的零花钱里捐出一笔钱。<br>这不是为了成绩的高尔夫，而是为了分享的高尔夫。<br>JJ Birdies 就是这样开始的。',
+    storyH2: '高尔夫<br>教会我的事',
+    storyP1: '我从2018年，也就是上小学之前，就开始做志愿服务了，一直到现在。<br>为无家可归的人做早餐、植树、清理海滩、陪伴患有阿尔茨海默病的老人。<br>这件事我坚持了很久，甚至多次获得总统志愿服务奖——但那时候，只是因为父母让我去，我就跟着去了。',
+    storyP2: '但奇怪的是，我坚持最久的高尔夫，却从来不是这样。<br>成绩、排名——和同龄人没什么两样。到头来，所有的数字都只指向我自己，我从没有为别人打过一场球。',
+    storyP3: '上高中以后，这件事第一次让我心里过不去。<br>帮助别人的方法我早就学会了，可我最擅长的这件事里，却从没放进过这份心意。<br>于是这一次，不是因为有人让我做，我决定自己找一个办法。<br>每打出一个小鸟球，就从自己的零花钱里捐出一笔固定的钱——这就是我找到的答案。',
+    storyP4: '我邀请了弟弟 Jiseok 一起加入。<br>他一直陪我做志愿服务，这次也毫不犹豫地答应了。<br>哥哥在球场上，弟弟在旁边——兄弟俩用各自的方式，共同实现同一份心意，这就是 JJ Birdies。',
+    pullQuote: '"如果说以前是靠父母的帮助去帮助这个世界，那么现在，我想靠自己试一试。"',
+    photoCap1: '刚开始打高尔夫的时候',
+    photoCap2: '从上小学前就开始的志愿服务记录',
+    yearTimelineT: '逐年记录',
+    rulesH2: '一个小鸟球，一份心意',
+    ruleBirdieTitle: '小鸟球', ruleBirdieDesc: '在一个洞打出比标准杆少一杆的成绩时，我会用捐赠来分享那一刻的喜悦。', ruleBirdieAmt: '$5',
+    ruleEagleTitle: '老鹰球以上', ruleEagleDesc: '在更特别的时刻，我会投入更多心意——捐出比小鸟球更多的金额。', ruleEagleAmt: '$20',
+    ruleAceTitle: '一杆进洞', ruleAceDesc: '这是一生难得几次的时刻。打出一杆进洞时，我会承诺一份格外大的捐赠。', ruleAceAmt: '$100',
+    trackerH2: '至今为止的记录',
+    trackerNote: '每一个小鸟球都会实时累积记录在这里。',
+    statPotLbl: '{year}年捐赠积累', statLifetimeLbl: '总累计捐赠',
+    trackerLink: '查看完整实时记录 →',
+    causeH2: '一起决定捐赠去向',
+    causeP: '由我提出候选名单，再和父母及身边的导师商量后做最终决定。<br>一旦确定，我会在这里介绍。',
+    causeBadge: '捐赠对象即将公布',
+    jiwanName: 'Jiwan', jiseokName: 'Jiseok',
+    jiwanDesc: '升入高中后，他开始从不同角度重新思考高尔夫这件事。比起成绩，他更想先思考成绩背后的意义。',
+    jiseokDesc: '负责记录哥哥的比赛，并向大家介绍这个项目。通过内容和传播，把哥哥的小鸟球传得更远。',
+    joinH2: '一起为我们加油',
+    joinP: '关注 Instagram，第一时间看到我的比赛和捐赠动态。',
+    igLink: CAM + '关注 Instagram',
+    altHero: 'Jiwan 在 AJGA 青少年高尔夫锦标赛现场', altGolfStart: 'Jiwan 刚开始打高尔夫的时候',
+    altStory: 'Jiwan 的志愿服务记录', altJiwan: 'Jiwan', altJiseok: 'Jiseok',
+    heroCap1: '第一次参加 AJGA 比赛（2026年）',
+    heroCap2: '受邀参加 US Kids Golf 世界锦标赛，在松树谷（Pinehurst）（2022年）',
+    heroCap3: '同一场比赛，和爸爸、Jiseok 一起（2022年）',
+  }
+};
+
+/* ============================================================
+   시즌 트래커 미리보기 (실시간, jj-tracker.html과 같은 Firebase)
+   PRIOR_WINS: 이 프로젝트 시작 전까지의 커리어 통산 우승 횟수
+   ============================================================ */
+var DB = 'https://jj-project-19847-default-rtdb.firebaseio.com';
+var PRIOR_WINS = 15;
+var TROPHY_CAP = {
+  ko: function(n){ return '지금까지의 우승: ' + n + '승'; },
+  en: function(n){ return 'Wins so far: ' + n; },
+  zh: function(n){ return '至今为止的胜场：' + n; }
+};
+var TROPHY_SUBCAP = {
+  ko: HEART + 'JJ Birdies는 2026년부터 시작됩니다',
+  en: HEART + 'JJ Birdies begins in 2026',
+  zh: HEART + 'JJ Birdies 从 2026 年开始'
+};
+var liveWinCount = 0;
+
+function renderTrophyCap(){
+  var total = PRIOR_WINS + liveWinCount;
+  var lang = localStorage.getItem('jjp_lang') || 'en';
+  document.getElementById('trophyRow').innerHTML = TROPHY.repeat(total);
+  document.getElementById('trophyCap').textContent = TROPHY_CAP[lang](total);
+  document.getElementById('trophySubCap').innerHTML = TROPHY_SUBCAP[lang];
+}
+
+function setLang(lang){
+  localStorage.setItem('jjp_lang', lang);
+  document.querySelectorAll('.langbar-fixed button').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-lang') === lang);
+  });
+  document.documentElement.lang = lang;
+  var t = LANG[lang];
+  document.getElementById('heroPhotoImg').alt = t.altHero;
+  document.getElementById('golfStartImg').alt = t.altGolfStart;
+  document.getElementById('storyPhotoImg').alt = t.altStory;
+  document.getElementById('jiwanAvatarImg').alt = t.altJiwan;
+  document.getElementById('jiseokAvatarImg').alt = t.altJiseok;
+  Object.keys(t).forEach(function(id){
+    var el = document.getElementById(id);
+    if(!el) return;
+    var val = t[id];
+    if (id === 'statPotLbl') val = val.replace('{year}', new Date().getFullYear());
+    el.innerHTML = val;
+  });
+  renderTrophyCap();
+}
+
+var initialLang = localStorage.getItem('jjp_lang') || 'en';
+setLang(initialLang);
+
+async function loadTrackerPreview(){
+  try{
+    var a = await fetch(DB + '/rounds.json'); if(!a.ok) throw new Error('rounds');
+    var b = await fetch(DB + '/extras.json'); if(!b.ok) throw new Error('extras');
+    var r1 = await a.json(), r2 = await b.json();
+    var rounds = r1 ? Object.values(r1) : [];
+    var extras = r2 ? Object.values(r2) : [];
+    var all = rounds.concat(extras);
+
+    liveWinCount = rounds.filter(function(r){ return r.win; }).length;
+    renderTrophyCap();
+
+    var thisYear = String(new Date().getFullYear());
+    var byYear = {}, lifetimeTotal = 0;
+    all.forEach(function(x){
+      var amt = Number(x.amount) || 0;
+      var y = x.date ? String(x.date).slice(0,4) : '?';
+      byYear[y] = (byYear[y] || 0) + amt;
+      lifetimeTotal += amt;
+    });
+    var potTotal = byYear[thisYear] || 0;
+
+    document.getElementById('statPot').textContent = '$' + Math.round(potTotal).toLocaleString();
+    document.getElementById('statLifetime').textContent = '$' + Math.round(lifetimeTotal).toLocaleString();
+
+    var years = Object.keys(byYear).sort(function(a,b){ return b.localeCompare(a); });
+    var breakdownEl = document.getElementById('yearBreakdown');
+    breakdownEl.innerHTML = years.length
+      ? years.map(function(y){
+          return '<div class="year-row"><span>' + y + '</span><span>$' + Math.round(byYear[y]).toLocaleString() + '</span></div>';
+        }).join('')
+      : '<div class="year-row"><span>—</span><span>$0</span></div>';
+  }catch(e){ console.error(e); }
+}
+loadTrackerPreview();
+setInterval(function(){ if(!document.hidden) loadTrackerPreview(); }, 30000);
+document.addEventListener('visibilitychange', function(){ if(!document.hidden) loadTrackerPreview(); });
+
+document.getElementById('statLifetimeBox').addEventListener('click', function(){
+  var el = document.getElementById('yearBreakdown');
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+});
+
+
+/* 연도별 사진 누르면 설명 보기 */
+var YDESC = {"ko": ["나무 심기", "홈리스 분들을 위한 급식 봉사", "동생 지석이와 정원 정리", "강가 정화 활동", "대통령 봉사상 수상", "동생 지석이와 나무 심기", "알츠하이머 협회 봉사", "공원 청소", "봉사 시상식"], "en": ["Planting trees", "Making meals for people experiencing homelessness", "Tidying a garden with my brother Jiseok", "Cleaning up a riverside", "Receiving the President’s Volunteer Service Award", "Planting trees with my brother Jiseok", "Volunteering with the Alzheimer’s Association", "Cleaning up a park", "A volunteer awards ceremony"], "zh": ["植树", "为无家可归的人准备餐食", "和弟弟 Jiseok 一起整理花园", "河边清洁活动", "获得总统志愿服务奖", "和弟弟 Jiseok 一起植树", "阿尔茨海默病协会志愿服务", "公园清洁", "志愿服务颁奖典礼"]};
+function openPic(item){
+  var img = item.querySelector('img');
+  var i = Array.prototype.indexOf.call(document.querySelectorAll('.year-item'), item);
+  var lang = localStorage.getItem('jjp_lang') || 'en';
+  document.getElementById('picImg').src = img.getAttribute('src');
+  document.getElementById('picYear').textContent = item.querySelector('.year-label').textContent;
+  document.getElementById('picTxt').textContent = (YDESC[lang] || YDESC.en)[i];
+  document.getElementById('picOv').hidden = false;
+}
+document.addEventListener('click', function(e){
+  var it = e.target.closest('.year-item');
+  if (it) { openPic(it); return; }
+  if (e.target === document.getElementById('picOv') || e.target.closest('#picX')) document.getElementById('picOv').hidden = true;
+});
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') document.getElementById('picOv').hidden = true; });
+
+// 스크롤 리빌
+var reveals = document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+    });
+  }, {threshold:.15});
+  reveals.forEach(function(el){ io.observe(el); });
+} else {
+  reveals.forEach(function(el){ el.classList.add('show'); });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fly, Birdie. — JJ Birdies</title>
+<meta name="description" content="Jiwan donates from his own allowance for every birdie. Follow the total as it grows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4EFE4; --ink:#10261D; --muted:#3F5247;
+  --forest:#123B2B; --forest-soft:#BFD6C6; --green:#1E6B4B;
+  --mint:#DCE9DC; --coral:#E4572E; --coral-ink:#1a0a05;
+  --line:rgba(16,38,29,.14);
+  --ic-size:20px; --ic-stroke:1.75;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:'Inter','Noto Sans KR','Noto Sans JP','Noto Sans SC','Noto Sans Thai',sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;}
+.serif{font-family:'Fraunces','Noto Sans KR','Noto Sans JP','Noto Sans SC','Noto Sans Thai',serif;font-weight:700;}
+.wrap{max-width:430px;margin:0 auto;padding:20px 20px 40px;display:flex;flex-direction:column;gap:14px;min-height:100vh;}
+
+/* 아이콘: 화면 전체에서 크기·선 굵기 동일 */
+.ic{
+  width:var(--ic-size);height:var(--ic-size);flex-shrink:0;
+  fill:none;stroke:currentColor;stroke-width:var(--ic-stroke);
+  stroke-linecap:round;stroke-linejoin:round;
+}
+
+.top{position:relative;display:flex;justify-content:flex-end;}
+.langbtn{
+  display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;
+  border-radius:99px;border:1.5px solid rgba(16,38,29,.22);background:#fff;color:var(--ink);
+  font-size:13px;font-weight:600;cursor:pointer;
+}
+.menu{
+  position:absolute;right:0;top:52px;z-index:10;width:200px;background:#fff;border-radius:14px;padding:6px;
+  box-shadow:0 10px 30px rgba(16,38,29,.18);border:1px solid rgba(16,38,29,.1);
+}
+.menu[hidden]{display:none;}
+.menu button{
+  display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:0 12px;
+  border:none;border-radius:10px;background:#fff;color:var(--ink);font-size:14px;font-weight:500;cursor:pointer;text-align:left;
+}
+.menu button.on{background:var(--mint);}
+
+h1{font-size:44px;line-height:1.05;margin-top:10px;}
+
+.card-total{background:var(--forest);border-radius:20px;padding:26px 22px;margin-top:8px;cursor:pointer;text-align:center;}
+.card-total .lbl{font-size:13px;color:var(--forest-soft);margin-bottom:8px;}
+.card-total .num{font-size:56px;line-height:1;color:var(--bg);}
+.years{margin-top:14px;}
+.years[hidden]{display:none;}
+.years .row{text-align:left;display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid rgba(191,214,198,.25);font-size:14px;color:var(--forest-soft);}
+.years .row b{font-family:'Fraunces',serif;color:var(--bg);}
+.card-year{background:var(--mint);border-radius:20px;padding:22px;}
+.card-year .lbl{font-size:13px;color:var(--muted);margin-bottom:8px;}
+.card-year .num{font-size:44px;line-height:1;}
+.card-wins{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:#fff;border-radius:20px;padding:20px 22px;border:1px solid var(--line);
+}
+.card-wins .lbl{font-size:13px;line-height:1.4;color:var(--muted);margin-bottom:8px;}
+.card-wins .num{font-size:44px;line-height:1;color:var(--ink);}
+.card-wins .dot{width:44px;height:44px;border-radius:50%;background:#FBE3D8;color:var(--coral);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+.storybtn{
+  display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin-top:6px;
+  border:none;border-radius:14px;background:var(--coral);color:var(--coral-ink);
+  font-size:14.5px;font-weight:600;cursor:pointer;
+}
+.story{background:#fff;border-radius:20px;padding:24px 22px;display:flex;flex-direction:column;gap:14px;border:1px solid var(--line);}
+.story[hidden]{display:none;}
+.story p{white-space:pre-line;font-size:14.5px;line-height:1.85;color:var(--muted);}
+.story .quote{border-top:1px solid var(--line);padding-top:14px;font-size:16px;line-height:1.6;color:var(--green);font-family:'Fraunces','Noto Sans KR','Noto Sans JP','Noto Sans SC','Noto Sans Thai',serif;font-weight:600;}
+.story .rules{background:var(--mint);border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.5;color:var(--ink);font-weight:500;}
+
+.story .pics{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.story .pics img,.story .years img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block;background:var(--mint);}
+.story .years{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.story .years img{aspect-ratio:3/4;border-radius:10px;}
+.story .years div{font-size:12.5px;font-weight:600;color:var(--ink);text-align:center;margin-top:5px;}
+.story figure{margin:0;}
+
+.story .years button{background:none;border:none;padding:0;cursor:pointer;display:block;width:100%;text-align:inherit;font:inherit;color:inherit;}
+.pic-ov{position:fixed;inset:0;background:rgba(16,38,29,.72);display:flex;align-items:center;justify-content:center;padding:20px;z-index:300;}
+.pic-ov[hidden]{display:none;}
+.pic-card{background:#fff;border-radius:20px;max-width:380px;width:100%;overflow:hidden;position:relative;}
+.pic-card img{width:100%;max-height:60vh;object-fit:cover;display:block;}
+.pic-card .cap{padding:16px 18px 20px;}
+.pic-card .cap b{display:block;font-family:'Fraunces',serif;font-size:20px;color:var(--green);margin-bottom:6px;}
+.pic-card .cap span{font-size:14.5px;line-height:1.6;color:var(--ink);}
+.pic-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.92);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.how h3{font-family:'Fraunces','Noto Sans KR','Noto Sans JP','Noto Sans SC','Noto Sans Thai',serif;font-size:18px;color:var(--green);margin-bottom:10px;}
+.how .card{background:var(--mint);border-radius:12px;padding:12px 14px;margin-bottom:8px;}
+.how .card .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px;}
+.how .card b{font-size:14.5px;color:var(--ink);}
+.how .card em{font-style:normal;font-family:'Fraunces',serif;font-weight:700;font-size:18px;color:var(--green);}
+.how .card span{font-size:13px;line-height:1.6;color:var(--muted);}
+.howbox{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;}
+.howbtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;background:none;border:none;padding:16px 18px;cursor:pointer;text-align:left;color:var(--ink);}
+.howtxt{display:flex;flex-direction:column;gap:5px;}
+.howtxt b{font-family:'Fraunces','Noto Sans KR','Noto Sans JP','Noto Sans SC','Noto Sans Thai',serif;font-size:16px;color:var(--green);}
+.howtxt small{font-size:12.5px;line-height:1.5;color:var(--muted);}
+.howbox .how{padding:0 14px 14px;}
+.card-year{cursor:pointer;}
+.card-year .lblrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:var(--muted);}
+.card-year .lblrow .lbl{margin-bottom:0;}
+.ylist{margin-top:14px;}
+.ylist[hidden]{display:none;}
+.ylist .yrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgba(16,38,29,.14);}
+.ylist .yl{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.ylist .yl b{font-size:14px;color:var(--ink);overflow-wrap:anywhere;}
+.ylist .yl small{font-size:12.5px;color:var(--muted);}
+.ylist .ya{font-family:'Fraunces',serif;font-weight:700;font-size:17px;color:var(--green);white-space:nowrap;}
+.ylist .empty{font-size:13px;color:var(--muted);padding:10px 0;}
+.ylist .more{width:100%;margin-top:6px;padding:10px;border:none;border-radius:10px;background:rgba(255,255,255,.7);font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;}
+.story .cause{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:10px;}
+.story .cause h3{font-family:'Fraunces','Noto Sans KR','Noto Sans JP','Noto Sans SC','Noto Sans Thai',serif;font-size:18px;color:var(--green);}
+.story .cause .badge{align-self:flex-start;font-size:12.5px;font-weight:600;color:var(--green);border:1px dashed var(--green);border-radius:99px;padding:6px 14px;}
+.story .cphotos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.story .cphotos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block;background:var(--mint);}
+.story .bros{display:flex;flex-direction:column;gap:10px;}
+.story .bro{background:var(--mint);border-radius:14px;padding:16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;}
+.story .bro img{width:72px;height:72px;border-radius:50%;object-fit:cover;margin-bottom:6px;}
+.story .bro small{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--green);}
+.story .bro b{font-family:'Fraunces','Noto Sans KR','Noto Sans JP','Noto Sans SC','Noto Sans Thai',serif;font-size:20px;color:var(--ink);}
+.story .bro span{font-size:13.5px;line-height:1.7;color:var(--muted);}
+.igbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;background:var(--forest);color:var(--bg);font-size:14.5px;font-weight:600;text-decoration:none;}
+.spacer{flex-grow:1;}
+.foot{text-align:center;font-size:12px;color:var(--muted);letter-spacing:.04em;margin-top:18px;}
+.err{text-align:center;font-size:12.5px;color:var(--muted);min-height:16px;}
+</style>
+</head>
+<body>
+
+<!-- Lucide 아이콘 스프라이트 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24">
+      <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/>
+      <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+      <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+      <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+  <div class="top">
+    <button class="langbtn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language">
+      <svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>
+      <span id="langCode">EN</span>
+      <svg class="ic" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+    </button>
+    <div class="menu" id="langMenu" hidden></div>
+  </div>
+
+  <h1 class="serif">Fly,<br>Birdie.</h1>
+
+  <div class="card-total" id="totalCard">
+    <div class="lbl" id="lblTotal"></div>
+    <div class="num serif" id="numTotal">$0</div>
+    <div class="years" id="years" hidden></div>
+  </div>
+
+  <div class="card-year" id="yearCard" role="button" tabindex="0" aria-expanded="false" aria-controls="yearList">
+    <div class="lblrow"><div class="lbl" id="lblYear"></div><svg class="ic" aria-hidden="true"><use id="yearIc" href="#i-chevron-down"/></svg></div>
+    <div class="num serif" id="numYear">$0</div>
+    <div class="ylist" id="yearList" hidden></div>
+  </div>
+
+  <div class="card-wins">
+    <div>
+      <div class="lbl" id="lblWins"></div>
+      <div class="num serif" id="numWins">15</div>
+    </div>
+    <span class="dot"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg></span>
+  </div>
+
+  <div class="howbox">
+    <button class="howbtn" id="howBtn" type="button" aria-expanded="false" aria-controls="rules">
+      <span class="howtxt"><b id="howTitle"></b><small id="howSum"></small></span>
+      <svg class="ic" aria-hidden="true"><use id="howIc" href="#i-chevron-down"/></svg>
+    </button>
+    <div class="how" id="rules" hidden></div>
+  </div>
+
+  <button class="storybtn" id="storyBtn" aria-expanded="false" aria-controls="story">
+    <span id="storyLbl"></span>
+    <svg class="ic" aria-hidden="true"><use id="storyIc" href="#i-chevron-down"/></svg>
+  </button>
+
+  <div class="story" id="story" hidden>
+    <p id="p1"></p>
+    <p id="p2"></p>
+    <p id="p3"></p>
+    <p id="p4"></p>
+    <div class="quote" id="quote"></div>
+    <div class="pics">
+      <img src="jj-golf-start.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+      <img src="jj-story-photo.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+    </div>
+    <div class="years"><figure><button type="button" data-i="0" data-y="2018"><img src="jj-year-2018.jpg" alt="2018" loading="lazy" onerror="this.closest('figure').style.display='none'"><div>2018</div></button></figure><figure><button type="button" data-i="1" data-y="2019"><img src="jj-year-2019.jpg" alt="2019" loading="lazy" onerror="this.closest('figure').style.display='none'"><div>2019</div></button></figure><figure><button type="button" data-i="2" data-y="2020"><img src="jj-year-2020.jpg" alt="2020" loading="lazy" onerror="this.closest('figure').style.display='none'"><div>2020</div></button></figure><figure><button type="button" data-i="3" data-y="2021"><img src="jj-year-2021.jpg" alt="2021" loading="lazy" onerror="this.closest('figure').style.display='none'"><div>2021</div></button></figure><figure><button type="button" data-i="4" data-y="2022"><img src="jj-year-2022.jpg" alt="2022" loading="lazy" onerror="this.closest('figure').style.display='none'"><div>2022</div></button></figure><figure><button type="button" data-i="5" data-y="2023"><img src="jj-year-2023.jpg" alt="2023" loading="lazy" onerror="this.closest('figure').style.display='none'"><div>2023</div></button></figure><figure><button type="button" data-i="6" data-y="2024"><img src="jj-year-2024.jpg" alt="2024" loading="lazy" onerror="this.closest('figure').style.display='none'"><div>2024</div></button></figure><figure><button type="button" data-i="7" data-y="2025"><img src="jj-year-2025.jpg" alt="2025" loading="lazy" onerror="this.closest('figure').style.display='none'"><div>2025</div></button></figure><figure><button type="button" data-i="8" data-y="2026"><img src="jj-year-2026.jpg" alt="2026" loading="lazy" onerror="this.closest('figure').style.display='none'"><div>2026</div></button></figure></div>
+    <div class="cause">
+      <h3 id="causeH"></h3>
+      <p id="causeP"></p>
+      <div class="badge" id="causeB"></div>
+      <div class="cphotos">
+        <img src="jj-cause-1.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+        <img src="jj-cause-2.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+        <img src="jj-cause-3.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+      </div>
+    </div>
+    <div class="bros">
+      <div class="bro"><img src="jiwan_avatar_test.jpg" alt="" onerror="this.style.display='none'"><small id="role1"></small><b id="name1"></b><span id="desc1"></span></div>
+      <div class="bro"><img src="jiseok_avatar_test.jpg" alt="" onerror="this.style.display='none'"><small id="role2"></small><b id="name2"></b><span id="desc2"></span></div>
+    </div>
+  </div>
+
+  <a class="igbtn" id="igBtn" href="https://www.instagram.com/jiwanyoongolf1/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><span id="igLbl"></span></a>
+
+  <div class="err" id="err" role="status"></div>
+  <div class="spacer"></div>
+  <div class="foot">#JJBirdies &nbsp;#FlyBirdie</div>
+
+</div>
+
+<div class="pic-ov" id="picOv" hidden role="dialog" aria-modal="true">
+  <div class="pic-card">
+    <button type="button" class="pic-x" id="picX"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <img id="picImg" src="" alt="">
+    <div class="cap"><b id="picYear"></b><span id="picTxt"></span></div>
+  </div>
+</div>
+<script>
+var DB = 'https://jj-project-19847-default-rtdb.firebaseio.com';
+var PRIOR_WINS = 19;      // 기본값. 입력 페이지에서 바꾸면 그 값이 우선돼요
+var priorWins = PRIOR_WINS;
+var POLL_MS = 30000;      // 화면이 보이는 동안 30초마다 자동 갱신
+
+var COPY = {
+  en: { code:'EN', name:'English', total:'Total raised so far', year:'Raised this year', wins:'Career wins', open:'My story of giving', close:'Close',
+    p1:"I've been volunteering since 2018, before I even started elementary school.\nMaking breakfast for people experiencing homelessness, planting trees, cleaning beaches, sitting with elders living with Alzheimer's.\nI did it for so long that I earned the President's Volunteer Service Award more than once — but back then, I just went along because my parents asked me to.",
+    p2:"But strangely, golf — the thing I'd done longest of all — was never like that.\nScores, rankings — same as any kid my age. In the end, every number pointed back to me, and I never once played for someone else.",
+    p3:"When I became a high schooler, it started to bother me for the first time.\nI'd already learned how to help others long ago, yet I'd never once brought that into the thing I'm best at.\nSo this time, not because someone told me to, I decided to find my own way.\nDonating a set amount from my own allowance every time I make a birdie — that was the answer I found.",
+    p4:"I asked my younger brother Jiseok to join me.\nHe's volunteered alongside me all this time, so he said yes without hesitation.\nOne brother on the green, the other right beside it — a project where we build one shared purpose, each in his own way. That's JJ Birdies.",
+    quote:'“Until now, I helped the world with my parents’ support. Now, I want to try doing it on my own.”',
+    rules:'Birdie $5 · Eagle $20 · Hole-in-one $100', err:'Could not load the latest numbers' },
+  ko: { code:'KO', name:'한국어', total:'총 누적 금액', year:'올해 누적 금액', wins:'누적 우승 횟수', open:'나의 나눔 이야기', close:'접기',
+    p1:"저는 초등학교에 들어가기 전인 2018년부터 지금까지 봉사를 해오고 있어요.\n홈리스 분들을 위해 아침을 만들고, 나무를 심고, 해변을 청소하고, 알츠하이머를 앓는 어르신들 곁을 지켰어요.\n대통령 봉사상도 여러 번 받을 만큼 오래 이어온 일이었지만, 사실 그땐 부모님이 하자고 하셔서 따라간 거였어요.",
+    p2:"그런데 이상하게도, 제가 가장 오래 해온 골프만큼은 한 번도 그렇지 않았어요.\n성적, 순위 — 여느 또래들처럼 저도 그랬어요. 결국 다 저 한 사람을 향한 숫자였고, 누군가를 위해 친 적은 없었죠.",
+    p3:"고등학생이 되면서, 처음으로 그게 마음에 걸렸어요.\n남을 돕는 법은 이미 오래전부터 배워왔는데, 정작 제가 제일 잘하는 일에는 그 마음을 한 번도 담아본 적이 없더라고요.\n그래서 이번엔 누가 시켜서가 아니라, 제가 스스로 방법을 찾아보기로 했어요.\n버디를 할 때마다 제 용돈에서 정해진 금액을 기부하는 것, 그게 제가 찾은 답이었어요.",
+    p4:"동생 지석이에게도 같이 하자고 했어요.\n늘 같이 봉사해온 동생이라, 이번에도 망설임 없이 함께해줬고요.\n형은 그린 위에서, 동생은 그 옆에서 — 서로 다른 자리에서 하나의 마음을 만들어가는 프로젝트, 그게 JJ Birdies예요.",
+    quote:'“그동안 부모님 도움으로 세상을 도왔다면, 이제는 제 스스로 도와보고 싶어요.”',
+    rules:'버디 $5 · 이글 $20 · 홀인원 $100', err:'최신 숫자를 불러오지 못했어요' },
+  ja: { code:'JA', name:'日本語', total:'これまでの累計金額', year:'今年の累計金額', wins:'累計優勝回数', open:'私の分かち合いの物語', close:'閉じる',
+    p1:"小学校に入る前の2018年から、今までずっとボランティアを続けています。\nホームレスの方々のために朝食を作り、木を植え、ビーチを掃除し、アルツハイマー病のお年寄りに寄り添ってきました。\n大統領ボランティア賞を何度も受けるほど長く続けてきましたが、正直、あの頃は両親に誘われてついていっただけでした。",
+    p2:"でも不思議なことに、いちばん長く続けてきたゴルフだけは、一度もそうではありませんでした。\nスコア、ランキング——同世代の子たちと同じように、僕もそうでした。結局すべて自分ひとりに向かう数字で、誰かのために打ったことはありませんでした。",
+    p3:"高校生になって、初めてそれが気になりました。\n人を助ける方法はずっと前から学んできたのに、いちばん得意なことには、その気持ちを一度も込めたことがなかったんです。\nだから今回は、誰かに言われたからではなく、自分で方法を探すことにしました。\nバーディーを取るたびに、自分のお小遣いから決まった金額を寄付する。それが僕の見つけた答えでした。",
+    p4:"弟のジソクにも一緒にやろうと言いました。\nいつも一緒にボランティアをしてきた弟なので、今回もためらわず一緒にやってくれました。\n兄はグリーンの上で、弟はそのすぐ隣で——それぞれ違う場所から、ひとつの気持ちを形にしていくプロジェクト。それがJJ Birdiesです。",
+    quote:'「これまでは両親の助けで世界を助けてきました。これからは、自分の力でやってみたいです。」',
+    rules:'バーディー $5 · イーグル $20 · ホールインワン $100', err:'最新の数字を読み込めませんでした' },
+  zh: { code:'ZH', name:'中文', total:'累计金额', year:'今年累计金额', wins:'历年累计冠军次数', open:'我的分享故事', close:'收起',
+    p1:"我从2018年，也就是上小学之前，就开始做志愿服务了，一直到现在。\n为无家可归的人做早餐、植树、清理海滩、陪伴患有阿尔茨海默病的老人。\n这件事我坚持了很久，甚至多次获得总统志愿服务奖——但那时候，只是因为父母让我去，我就跟着去了。",
+    p2:"但奇怪的是，我坚持最久的高尔夫，却从来不是这样。\n成绩、排名——和同龄人没什么两样。到头来，所有的数字都只指向我自己，我从没有为别人打过一场球。",
+    p3:"上高中以后，这件事第一次让我心里过不去。\n帮助别人的方法我早就学会了，可我最擅长的这件事里，却从没放进过这份心意。\n于是这一次，不是因为有人让我做，我决定自己找一个办法。\n每打出一个小鸟球，就从自己的零花钱里捐出一笔固定的钱——这就是我找到的答案。",
+    p4:"我邀请了弟弟 Jiseok 一起加入。\n他一直陪我做志愿服务，这次也毫不犹豫地答应了。\n哥哥在球场上，弟弟在旁边——兄弟俩用各自的方式，共同实现同一份心意，这就是 JJ Birdies。",
+    quote:'“如果说以前是靠父母的帮助去帮助这个世界，那么现在，我想靠自己试一试。”',
+    rules:'小鸟球 $5 · 老鹰球 $20 · 一杆进洞 $100', err:'无法加载最新数字' },
+  th: { code:'TH', name:'ไทย', total:'ยอดสะสมทั้งหมด', year:'ยอดสะสมปีนี้', wins:'จำนวนครั้งที่ชนะสะสม', open:'เรื่องราวการแบ่งปันของผม', close:'ปิด',
+    p1:"ฉันทำงานอาสาสมัครตั้งแต่ปี 2018 ก่อนจะเข้าโรงเรียนประถมเสียอีก และทำมาจนถึงทุกวันนี้\nทำอาหารเช้าให้ผู้ไร้บ้าน ปลูกต้นไม้ ทำความสะอาดชายหาด และอยู่เคียงข้างผู้สูงอายุที่เป็นอัลไซเมอร์\nฉันทำมานานจนได้รับรางวัลอาสาสมัครของประธานาธิบดีหลายครั้ง แต่ความจริงตอนนั้นฉันแค่ตามไปเพราะพ่อแม่ชวน",
+    p2:"แต่แปลกที่กอล์ฟ ซึ่งเป็นสิ่งที่ฉันทำมานานที่สุด กลับไม่เคยเป็นแบบนั้นเลย\nคะแนน อันดับ — ฉันก็เหมือนเด็กรุ่นเดียวกัน สุดท้ายตัวเลขทั้งหมดชี้กลับมาที่ตัวฉันเอง และฉันไม่เคยตีเพื่อใครเลย",
+    p3:"พอขึ้นมัธยมปลาย เป็นครั้งแรกที่เรื่องนี้ติดอยู่ในใจ\nฉันเรียนรู้วิธีช่วยเหลือผู้อื่นมานานแล้ว แต่สิ่งที่ฉันเก่งที่สุดกลับไม่เคยใส่น้ำใจนั้นลงไปเลย\nครั้งนี้ฉันจึงตัดสินใจหาวิธีด้วยตัวเอง ไม่ใช่เพราะใครบอก\nบริจาคเงินจำนวนที่กำหนดจากค่าขนมของตัวเองทุกครั้งที่ทำเบอร์ดี้ นั่นคือคำตอบที่ฉันค้นพบ",
+    p4:"ฉันชวนจีซอก น้องชายมาร่วมด้วย\nน้องทำอาสาสมัครกับฉันมาตลอด จึงตอบตกลงโดยไม่ลังเล\nพี่ชายอยู่บนกรีน น้องชายอยู่ข้างๆ — โปรเจกต์ที่ทั้งสองคนสร้างน้ำใจเดียวกันจากคนละที่ นั่นคือ JJ Birdies",
+    quote:'“ที่ผ่านมาฉันช่วยโลกด้วยการสนับสนุนของพ่อแม่ ตอนนี้ฉันอยากลองทำด้วยตัวเอง”',
+    rules:'เบอร์ดี้ $5 · อีเกิล $20 · โฮลอินวัน $100', err:'โหลดตัวเลขล่าสุดไม่ได้' },
+  es: { code:'ES', name:'Español', total:'Total acumulado', year:'Acumulado este año', wins:'Victorias acumuladas', open:'Mi historia de dar', close:'Cerrar',
+    p1:"Hago voluntariado desde 2018, antes de empezar la primaria, y lo sigo haciendo hasta hoy.\nPreparaba desayunos para personas sin hogar, plantaba árboles, limpiaba playas y acompañaba a ancianos con Alzheimer.\nLo hice durante tanto tiempo que recibí varias veces el Premio Presidencial al Servicio Voluntario, pero en ese entonces solo iba porque mis padres me lo pedían.",
+    p2:"Pero, curiosamente, el golf —lo que más tiempo llevo haciendo— nunca fue así.\nResultados, rankings, como cualquier chico de mi edad. Al final, todos los números apuntaban a mí, y nunca jugué una sola vez por otra persona.",
+    p3:"Al llegar a la preparatoria, por primera vez eso me empezó a incomodar.\nHacía mucho que había aprendido a ayudar a los demás, pero nunca había puesto ese corazón en lo que mejor hago.\nAsí que esta vez, no porque alguien me lo dijera, decidí buscar mi propio camino.\nDonar una cantidad fija de mi propia mesada cada vez que hago un birdie: esa fue la respuesta que encontré.",
+    p4:"Le pedí a mi hermano menor, Jiseok, que se uniera.\nSiempre ha hecho voluntariado conmigo, así que aceptó sin dudar.\nUn hermano en el green y el otro a su lado: un proyecto donde construimos un mismo propósito, cada uno a su manera. Eso es JJ Birdies.",
+    quote:'“Hasta ahora ayudé al mundo con el apoyo de mis padres. Ahora quiero intentarlo por mi cuenta.”',
+    rules:'Birdie $5 · Eagle $20 · Hoyo en uno $100', err:'No se pudieron cargar los números más recientes' }
+};
+var ORDER = ['en','ko','ja','zh','th','es'];
+
+var lang = 'en';
+try { var saved = localStorage.getItem('jj_lang'); if (saved && COPY[saved]) lang = saved; } catch(e){}
+
+var state = { rounds: [], extras: [], loaded: false, failed: false };
+var shown = { total: 0, year: 0 };
+var storyOpen = false;
+
+function $(id){ return document.getElementById(id); }
+function num(v){ var n = Number(v); return isFinite(n) ? n : 0; }
+function fmt(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function listOf(obj){
+  if (!obj || typeof obj !== 'object') return [];
+  return Object.keys(obj).map(function(k){ return obj[k]; }).filter(function(x){ return x && typeof x === 'object'; });
+}
+async function getJSON(path){
+  var r = await fetch(DB + path + '.json');
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+function countUp(el, from, to, duration){
+  if (el._raf) cancelAnimationFrame(el._raf);
+  if (from === to){ el.textContent = fmt(to); return; }
+  var start = performance.now();
+  function tick(now){
+    var p = Math.min((now - start) / duration, 1);
+    var eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = fmt(from + (to - from) * eased);
+    el._raf = p < 1 ? requestAnimationFrame(tick) : null;
+  }
+  el._raf = requestAnimationFrame(tick);
+}
+
+/* ---------- 언어 ---------- */
+function applyLang(){
+  var t = COPY[lang];
+  document.documentElement.lang = lang;
+  $('langCode').textContent = t.code;
+  $('lblTotal').textContent = t.total;
+  $('lblYear').textContent = t.year;
+  $('lblWins').textContent = t.wins;
+  $('p1').textContent = t.p1;
+  $('p2').textContent = t.p2;
+  $('p3').textContent = t.p3;
+  $('p4').textContent = t.p4;
+  $('quote').textContent = t.quote;
+  var rr = RULES[lang] || RULES.en;
+  $('howTitle').textContent = rr.h;
+  $('howSum').textContent = t.rules;
+  $('rules').innerHTML = rr.c.map(function(c){
+    return '<div class="card"><div class="row"><b>' + esc(c[0]) + '</b><em>' + esc(c[2]) + '</em></div><span>' + esc(c[1]) + '</span></div>';
+  }).join('');
+  $('storyLbl').textContent = storyOpen ? t.close : t.open;
+  $('err').textContent = state.failed ? t.err : '';
+  if (state.loaded) renderYearList();
+  var m = MORE[lang] || MORE.en;
+  $('causeH').textContent = m.ch; $('causeP').textContent = m.cp; $('causeB').textContent = m.cb;
+  $('role1').textContent = m.r1; $('role2').textContent = m.r2;
+  $('name1').textContent = m.n1; $('name2').textContent = m.n2;
+  $('desc1').textContent = m.d1; $('desc2').textContent = m.d2;
+  $('igLbl').textContent = m.ig;
+  $('langMenu').innerHTML = ORDER.map(function(k){
+    return '<button type="button" data-lang="' + k + '"' + (k === lang ? ' class="on"' : '') + '>' +
+      '<span>' + esc(COPY[k].name) + '</span>' +
+      (k === lang ? '<svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>' : '') + '</button>';
+  }).join('');
+}
+function setMenu(open){
+  $('langMenu').hidden = !open;
+  $('langBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+$('langBtn').addEventListener('click', function(e){ e.stopPropagation(); setMenu($('langMenu').hidden); });
+$('langMenu').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-lang]');
+  if (!b) return;
+  lang = b.getAttribute('data-lang');
+  try { localStorage.setItem('jj_lang', lang); } catch(err){}
+  applyLang();
+  setMenu(false);
+});
+document.addEventListener('click', function(){ setMenu(false); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setMenu(false); });
+
+
+var RULES = {"en": {"h": "One birdie, one gift", "c": [["Birdie", "When I finish a hole one stroke under par, I share that moment of joy through a donation.", "$5"], ["Eagle & up", "For rarer moments, I put in a little more heart — donating more than a birdie.", "$20"], ["Hole-in-one", "A moment that might happen only a few times in a lifetime. A hole-in-one comes with an especially big donation.", "$100"]]}, "ko": {"h": "버디 하나, 마음 하나", "c": [["버디", "한 홀에서 파보다 한 타 적게 치면, 그 순간의 기쁨을 기부로 나눕니다.", "$5"], ["이글 이상", "더 특별한 순간에는, 더 큰 마음을 담습니다. 버디보다 많은 금액을 기부해요.", "$20"], ["홀인원", "평생 몇 번 없을 순간이니까요. 홀인원을 하면 특별히 큰 기부를 약속합니다.", "$100"]]}, "ja": {"h": "バーディー一つ、気持ち一つ", "c": [["バーディー", "1ホールでパーより1打少なく回ったら、その喜びを寄付で分かち合います。", "$5"], ["イーグル以上", "より特別な瞬間には、より大きな気持ちを込めて、バーディーより多く寄付します。", "$20"], ["ホールインワン", "一生に数回あるかどうかの瞬間だから。ホールインワンをしたら、特別に大きな寄付を約束します。", "$100"]]}, "zh": {"h": "一个小鸟球，一份心意", "c": [["小鸟球", "在一个洞打出比标准杆少一杆的成绩时，我会用捐赠来分享那一刻的喜悦。", "$5"], ["老鹰球以上", "在更特别的时刻，我会投入更多心意——捐出比小鸟球更多的金额。", "$20"], ["一杆进洞", "这是一生难得几次的时刻。打出一杆进洞时，我会承诺一份格外大的捐赠。", "$100"]]}, "th": {"h": "เบอร์ดี้หนึ่งครั้ง น้ำใจหนึ่งดวง", "c": [["เบอร์ดี้", "เมื่อทำสกอร์ต่ำกว่าพาร์หนึ่งสโตรกในหนึ่งหลุม ผมจะแบ่งปันความสุขนั้นด้วยการบริจาค", "$5"], ["อีเกิลขึ้นไป", "ในช่วงเวลาที่พิเศษกว่านั้น ผมจะใส่ใจมากขึ้น และบริจาคมากกว่าเบอร์ดี้", "$20"], ["โฮลอินวัน", "เป็นช่วงเวลาที่อาจเกิดขึ้นไม่กี่ครั้งในชีวิต ถ้าทำโฮลอินวันได้ ผมสัญญาว่าจะบริจาคเป็นพิเศษ", "$100"]]}, "es": {"h": "Un birdie, un gesto", "c": [["Birdie", "Cuando termino un hoyo un golpe bajo par, comparto esa alegría con una donación.", "$5"], ["Eagle o mejor", "En momentos más especiales pongo un poco más de corazón: dono más que por un birdie.", "$20"], ["Hoyo en uno", "Es un momento que quizá ocurra pocas veces en la vida. Un hoyo en uno trae una donación especialmente grande.", "$100"]]}};
+var MORE = {"en": {"ch": "Choosing where it goes, together", "cp": "I propose candidates, then make the final decision after talking it over with my parents and mentors.\nI'll introduce it here as soon as it's decided.", "cb": "Recipient announcement coming soon", "r1": "Player", "r2": "Storyteller", "n1": "Jiwan", "n2": "Jiseok", "d1": "Getting to high school made him start seeing golf from a few different angles. He's trying to play golf that thinks about meaning before score.", "d2": "Records his brother's rounds and helps spread the word about this project. Through content and outreach, he carries his brother's birdies further.", "ig": "Follow on Instagram"}, "ko": {"ch": "기부처는 함께 정해요", "cp": "제가 후보를 제안하고, 부모님과 주변 멘토들과 상의한 뒤 최종 결정해요.\n정해지는 대로 이곳에서 소개할게요.", "cb": "기부처 공개 예정", "r1": "플레이어", "r2": "스토리텔러", "n1": "지완", "n2": "지석", "d1": "고등학교에 올라가면서 골프에 대해 여러 시각으로 생각해보게 됐어요. 스코어보다 스코어가 만드는 의미를 먼저 생각하는 골프를 하려고 합니다.", "d2": "형의 라운드를 기록하고, 이 프로젝트를 사람들에게 알리는 일을 맡고 있어요. 콘텐츠와 홍보로 형의 버디를 더 멀리 전합니다.", "ig": "인스타그램 팔로우"}, "ja": {"ch": "どこに寄付するかは、みんなで決めます", "cp": "私が候補を提案し、両親や周りのメンターと相談して最終決定します。\n決まり次第、ここで紹介します。", "cb": "寄付先は近日公開", "r1": "プレーヤー", "r2": "ストーリーテラー", "n1": "ジワン", "n2": "ジソク", "d1": "高校生になって、ゴルフをいろいろな角度から考えるようになりました。スコアより、スコアが生み出す意味を先に考えるゴルフをしようとしています。", "d2": "兄のラウンドを記録し、このプロジェクトを多くの人に伝える役割を担っています。コンテンツと発信で、兄のバーディーをもっと遠くへ届けます。", "ig": "Instagramをフォロー"}, "zh": {"ch": "一起决定捐赠去向", "cp": "由我提出候选名单，再和父母及身边的导师商量后做最终决定。\n一旦确定，我会在这里介绍。", "cb": "捐赠对象即将公布", "r1": "球员", "r2": "讲述者", "n1": "Jiwan", "n2": "Jiseok", "d1": "升入高中后，他开始从不同角度重新思考高尔夫这件事。比起成绩，他更想先思考成绩背后的意义。", "d2": "负责记录哥哥的比赛，并向大家介绍这个项目。通过内容和传播，把哥哥的小鸟球传得更远。", "ig": "关注 Instagram"}, "th": {"ch": "เลือกผู้รับบริจาคไปด้วยกัน", "cp": "ผมเสนอตัวเลือก แล้วปรึกษาพ่อแม่และที่ปรึกษาก่อนตัดสินใจขั้นสุดท้าย\nเมื่อตัดสินใจแล้วจะแนะนำที่นี่", "cb": "เร็วๆ นี้จะประกาศผู้รับบริจาค", "r1": "ผู้เล่น", "r2": "ผู้เล่าเรื่อง", "n1": "จีวาน", "n2": "จีซอก", "d1": "พอขึ้นมัธยมปลาย เริ่มมองกอล์ฟจากหลายมุม และอยากเล่นกอล์ฟที่คิดถึงความหมายของสกอร์ก่อนตัวเลขสกอร์", "d2": "บันทึกรอบการแข่งของพี่ชายและช่วยเล่าเรื่องโครงการนี้ให้คนรู้จัก ใช้คอนเทนต์และการประชาสัมพันธ์ส่งเบอร์ดี้ของพี่ให้ไปได้ไกลขึ้น", "ig": "ติดตามบน Instagram"}, "es": {"ch": "Elegimos juntos adónde va", "cp": "Yo propongo candidatos y decido al final tras hablarlo con mis padres y mentores.\nLo presentaré aquí en cuanto esté decidido.", "cb": "Próximamente anunciaremos el destino", "r1": "Jugador", "r2": "Narrador", "n1": "Jiwan", "n2": "Jiseok", "d1": "Al llegar a la preparatoria empezó a ver el golf desde varios ángulos. Quiere jugar un golf que piense primero en el significado del resultado y después en la puntuación.", "d2": "Registra las rondas de su hermano y ayuda a dar a conocer este proyecto. Con contenido y difusión, lleva los birdies de su hermano más lejos.", "ig": "Seguir en Instagram"}};
+/* ---------- 연도별 사진 설명 ---------- */
+var YDESC = {"en": ["Planting trees", "Making meals for people experiencing homelessness", "Tidying a garden with my brother Jiseok", "Cleaning up a riverside", "Receiving the President’s Volunteer Service Award", "Planting trees with my brother Jiseok", "Volunteering with the Alzheimer’s Association", "Cleaning up a park", "A volunteer awards ceremony"], "ko": ["나무 심기", "홈리스 분들을 위한 급식 봉사", "동생 지석이와 정원 정리", "강가 정화 활동", "대통령 봉사상 수상", "동생 지석이와 나무 심기", "알츠하이머 협회 봉사", "공원 청소", "봉사 시상식"], "ja": ["植樹", "ホームレスの方々のための食事づくり", "弟のジソクと庭の手入れ", "川辺の清掃活動", "大統領ボランティア賞を受賞", "弟のジソクと植樹", "アルツハイマー協会でのボランティア", "公園の清掃", "ボランティア表彰式"], "zh": ["植树", "为无家可归的人准备餐食", "和弟弟 Jiseok 一起整理花园", "河边清洁活动", "获得总统志愿服务奖", "和弟弟 Jiseok 一起植树", "阿尔茨海默病协会志愿服务", "公园清洁", "志愿服务颁奖典礼"], "th": ["ปลูกต้นไม้", "ทำอาหารให้ผู้ไร้บ้าน", "จัดสวนกับจีซอกน้องชาย", "ทำความสะอาดริมแม่น้ำ", "ได้รับรางวัลอาสาสมัครจากประธานาธิบดี", "ปลูกต้นไม้กับจีซอกน้องชาย", "อาสาสมัครกับสมาคมอัลไซเมอร์", "ทำความสะอาดสวนสาธารณะ", "พิธีมอบรางวัลอาสาสมัคร"], "es": ["Plantando árboles", "Preparando comidas para personas sin hogar", "Arreglando un jardín con mi hermano Jiseok", "Limpiando la orilla de un río", "Recibiendo el Premio Presidencial al Servicio Voluntario", "Plantando árboles con mi hermano Jiseok", "Voluntariado con la Asociación de Alzheimer", "Limpiando un parque", "Una ceremonia de premios al voluntariado"]};
+var YCLOSE = {"en": "Close", "ko": "닫기", "ja": "閉じる", "zh": "关闭", "th": "ปิด", "es": "Cerrar"};
+function openPic(i, y){
+  $('picImg').src = 'jj-year-' + y + '.jpg';
+  $('picYear').textContent = y;
+  $('picTxt').textContent = (YDESC[lang] || YDESC.en)[i];
+  $('picX').setAttribute('aria-label', YCLOSE[lang] || 'Close');
+  $('picOv').hidden = false;
+}
+function closePic(){ $('picOv').hidden = true; }
+document.addEventListener('click', function(e){
+  var b = e.target.closest('.years button');
+  if (b) { openPic(+b.getAttribute('data-i'), b.getAttribute('data-y')); return; }
+  if (e.target === $('picOv') || e.target.closest('#picX')) closePic();
+});
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closePic(); });
+
+
+/* ---------- 기부 방식 ---------- */
+$('howBtn').addEventListener('click', function(){
+  var open = $('rules').hidden;
+  $('rules').hidden = !open;
+  $('howBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
+  $('howIc').setAttribute('href', open ? '#i-chevron-up' : '#i-chevron-down');
+});
+
+/* ---------- 스토리 ---------- */
+$('storyBtn').addEventListener('click', function(){
+  storyOpen = !storyOpen;
+  $('story').hidden = !storyOpen;
+  $('storyBtn').setAttribute('aria-expanded', storyOpen ? 'true' : 'false');
+  $('storyIc').setAttribute('href', storyOpen ? '#i-chevron-up' : '#i-chevron-down');
+  $('storyLbl').textContent = storyOpen ? COPY[lang].close : COPY[lang].open;
+});
+
+
+/* ---------- 올해 시합 목록 ---------- */
+var YL = {
+  en:{b:'Birdie',e:'Eagle',a:'Hole-in-one',w:'Win',x:'Extra donation',none:'No rounds yet this year',more:'Show more'},
+  ko:{b:'버디',e:'이글',a:'홀인원',w:'우승',x:'추가 기부',none:'올해 기록이 아직 없어요',more:'더 보기'},
+  ja:{b:'バーディー',e:'イーグル',a:'ホールインワン',w:'優勝',x:'追加の寄付',none:'今年の記録はまだありません',more:'もっと見る'},
+  zh:{b:'小鸟球',e:'老鹰球',a:'一杆进洞',w:'夺冠',x:'额外捐赠',none:'今年还没有记录',more:'查看更多'},
+  th:{b:'เบอร์ดี้',e:'อีเกิล',a:'โฮลอินวัน',w:'ชนะเลิศ',x:'เงินบริจาคเพิ่มเติม',none:'ปีนี้ยังไม่มีบันทึก',more:'ดูเพิ่มเติม'},
+  es:{b:'Birdie',e:'Eagle',a:'Hoyo en uno',w:'Victoria',x:'Donación extra',none:'Aún no hay rondas este año',more:'Ver más'}
+};
+var yearShown = 5;
+function renderYearList(){
+  if (typeof state === 'undefined') return;
+  var thisYear = String(new Date().getFullYear());
+  var L = YL[lang] || YL.en;
+  var items = [];
+  state.rounds.forEach(function(r){
+    if (String(r.date || '').slice(0,4) !== thisYear) return;
+    var tags = [];
+    if (num(r.birdies) > 0) tags.push(L.b + ' ' + num(r.birdies));
+    if (num(r.eagles) > 0) tags.push(L.e + ' ' + num(r.eagles));
+    if (num(r.aces) > 0) tags.push(L.a + ' ' + num(r.aces));
+    if (r.win) tags.push(L.w);
+    items.push({d:String(r.date), t:r.course || '', s:tags.join(' · '), a:num(r.amount)});
+  });
+  state.extras.forEach(function(x){
+    if (String(x.date || '').slice(0,4) !== thisYear) return;
+    items.push({d:String(x.date), t:x.name || '', s:L.x, a:num(x.amount)});
+  });
+  items.sort(function(p,q){ return q.d.localeCompare(p.d); });
+  var rows = items.slice(0, yearShown).map(function(it){
+    var head = esc(it.d.slice(5).replace('-','/')) + (it.t ? ' · ' + esc(it.t) : '');
+    return '<div class="yrow"><div class="yl"><b>' + head + '</b><small>' + esc(it.s) + '</small></div><span class="ya">' + fmt(it.a) + '</span></div>';
+  }).join('');
+  if (!items.length) rows = '<div class="empty">' + esc(L.none) + '</div>';
+  if (items.length > yearShown) rows += '<button type="button" class="more" id="yearMore">' + esc(L.more) + '</button>';
+  $('yearList').innerHTML = rows;
+}
+function toggleYear(){
+  var open = $('yearList').hidden;
+  $('yearList').hidden = !open;
+  $('yearCard').setAttribute('aria-expanded', open ? 'true' : 'false');
+  $('yearIc').setAttribute('href', open ? '#i-chevron-up' : '#i-chevron-down');
+}
+$('yearCard').addEventListener('click', function(e){
+  if (e.target.closest('#yearMore')){ yearShown += 5; renderYearList(); return; }
+  if (e.target.closest('.ylist')) return;
+  toggleYear();
+});
+$('yearCard').addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleYear(); } });
+
+/* ---------- 숫자 ---------- */
+$('totalCard').addEventListener('click', function(){ $('years').hidden = !$('years').hidden; });
+
+function renderNumbers(){
+  var thisYear = String(new Date().getFullYear());
+  var total = 0, year = 0, byYear = {};
+  function add(item){
+    var a = num(item.amount);
+    var y = String(item.date || '').slice(0,4);
+    total += a;
+    if (y === thisYear) year += a;
+    if (/^\d{4}$/.test(y)) byYear[y] = (byYear[y] || 0) + a;
+  }
+  state.rounds.forEach(add);
+  state.extras.forEach(add);
+
+  countUp($('numTotal'), shown.total, total, 900);
+  countUp($('numYear'), shown.year, year, 900);
+  shown.total = total; shown.year = year;
+
+  var wins = state.rounds.filter(function(r){ return r.win; }).length;
+  $('numWins').textContent = priorWins + wins;
+
+  renderYearList();
+  var years = Object.keys(byYear).sort(function(a,b){ return b.localeCompare(a); });
+  $('years').innerHTML = years.map(function(y){
+    return '<div class="row"><span>' + y + '</span><b>' + fmt(byYear[y]) + '</b></div>';
+  }).join('');
+}
+
+async function loadData(){
+  try {
+    var res = await Promise.all([getJSON('/rounds'), getJSON('/extras'), getJSON('/settings/priorWins')]);
+    if (typeof res[2] === 'number' && res[2] >= 0) priorWins = res[2];
+    state.rounds = listOf(res[0]);
+    state.extras = listOf(res[1]);
+    state.loaded = true;
+    state.failed = false;
+    renderNumbers();
+  } catch(e){
+    console.error(e);
+    if (!state.loaded) state.failed = true;
+  }
+  $('err').textContent = state.failed ? COPY[lang].err : '';
+}
+
+/* 자동 갱신: 보이는 동안 30초마다, 다른 탭에서 돌아오면 즉시 */
+setInterval(function(){ if (!document.hidden) loadData(); }, POLL_MS);
+document.addEventListener('visibilitychange', function(){ if (!document.hidden) loadData(); });
+
+applyLang();
+$('numWins').textContent = priorWins;
+loadData();
+</script>
+</body>
+</html>

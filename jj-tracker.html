@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JJ Birdies — Tracker</title>
+<meta name="description" content="Fly, Birdie. Jiwan &amp; Jiseok's birdie donation tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Noto+Serif+KR:wght@700;900&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#DCE8ED; --bg-2:#CFE0E7; --card:#FFFFFF;
+  --navy:#0F1F2C; --ink:#0F1F2C; --ink-soft:#3d5666;
+  --teal:#1F6673; --teal-soft:#CBE3E8;
+  --gold:#B9822A; --gold-bg:#F5D89A; --gold-text:#5c4110;
+  --line:rgba(15,31,44,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:'Noto Sans KR','Noto Sans SC',sans-serif; -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:'Noto Serif KR',serif;}
+.mono{font-family:'Space Mono',monospace;}
+.wrap{max-width:460px;margin:0 auto;padding:20px 18px 60px;}
+
+.langbar{display:flex;justify-content:center;gap:6px;margin-bottom:18px;}
+.langbtn{
+  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.04em;
+  background:#fff;border:1px solid var(--line);color:var(--ink-soft);
+  padding:6px 12px;border-radius:99px;cursor:pointer;
+}
+.langbtn.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700;}
+
+.head{text-align:center;margin-bottom:14px;}
+.head .mark{
+  font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:12px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:6px;
+}
+.head h1{font-size:22px;font-weight:900;color:var(--ink);}
+
+.trophy-row{font-size:20px;line-height:1.6;text-align:center;letter-spacing:2px;margin-top:14px;}
+.trophy-cap{font-size:11.5px;color:var(--ink-soft);text-align:center;margin-bottom:22px;letter-spacing:.03em;}
+
+.stat-big{background:var(--card);border-radius:16px;padding:1.75rem 1.25rem;margin-bottom:12px;text-align:center;box-shadow:0 1px 3px rgba(15,31,44,.06);}
+.stat-big .lbl{font-size:12.5px;color:var(--ink-soft);margin-bottom:6px;}
+.stat-big .num{font-family:'Space Mono',monospace;font-size:46px;font-weight:700;color:var(--navy);}
+.stat-small{background:var(--teal-soft);border-radius:12px;padding:1.1rem 1.25rem;margin-bottom:28px;text-align:center;cursor:pointer;}
+.stat-small .lbl{font-size:12.5px;color:var(--ink-soft);margin-bottom:6px;}
+.stat-small .num{font-family:'Space Mono',monospace;font-size:26px;font-weight:700;color:var(--navy);}
+.year-row{display:flex;justify-content:space-between;font-size:12.5px;padding:6px 0;border-top:1px solid var(--line);color:var(--ink-soft);margin-top:4px;}
+.year-row span:last-child{font-family:'Space Mono',monospace;color:var(--navy);font-weight:700;}
+
+.sect-t{
+  font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);
+  margin:0 2px 12px;font-weight:700;
+}
+
+.round{
+  display:flex;gap:12px;align-items:center;background:var(--card);border-radius:12px;
+  padding:12px;margin-bottom:10px;box-shadow:0 1px 3px rgba(27,42,56,.06);
+}
+.round .thumb{
+  width:48px;height:48px;border-radius:8px;background:var(--teal-soft);
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  font-size:18px;color:var(--teal);overflow:hidden;
+}
+.round .thumb img{width:100%;height:100%;object-fit:cover;}
+.round .info{flex:1;min-width:0;}
+.round .date{font-size:11.5px;color:var(--ink-soft);}
+.round .tags{display:flex;gap:6px;margin-top:5px;flex-wrap:wrap;}
+.tag{font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:99px;}
+.tag.birdie{background:var(--teal-soft);color:var(--teal);}
+.tag.win{background:var(--gold-bg);color:var(--gold-text);display:inline-flex;align-items:center;gap:3px;}
+.round .amt{font-family:'Space Mono',monospace;font-size:15px;font-weight:700;color:var(--navy);white-space:nowrap;}
+
+.gift{
+  background:var(--card);border-radius:14px;overflow:hidden;margin-bottom:14px;
+  box-shadow:0 1px 3px rgba(27,42,56,.06);
+}
+.gift .media{
+  width:100%;aspect-ratio:16/9;background:var(--teal-soft);
+  display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:13px;
+  text-align:center;padding:16px;
+}
+.gift .media img,.gift .media video{width:100%;height:100%;object-fit:cover;}
+.gift .body{padding:14px 16px;}
+.gift .date{font-size:11.5px;color:var(--ink-soft);}
+.gift .org{font-size:15px;font-weight:700;color:var(--ink);margin:4px 0 6px;}
+.gift .caption{font-size:13px;line-height:1.6;color:var(--ink-soft);margin-bottom:8px;}
+.gift .amt{font-family:'Space Mono',monospace;font-size:14px;font-weight:700;color:var(--navy);}
+
+.empty{
+  text-align:center;padding:22px;color:var(--ink-soft);font-size:13px;
+  background:var(--card);border-radius:12px;border:1px dashed var(--line);
+}
+
+.cta{
+  display:block;width:100%;margin-top:10px;padding:16px;background:var(--navy);color:#fff;
+  text-align:center;border-radius:12px;font-weight:700;font-size:14.5px;text-decoration:none;
+}
+
+footer{text-align:center;margin-top:36px;}
+footer .tags2{font-family:'Space Mono',monospace;font-size:11.5px;color:var(--ink-soft);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="langbar">
+    <button class="langbtn" data-lang="ko" onclick="setLang('ko')">한국어</button>
+    <button class="langbtn" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="langbtn" data-lang="zh" onclick="setLang('zh')">中文</button>
+  </div>
+
+  <div class="head">
+    <div class="mark">JJ Birdies</div>
+    <img src="jj-logo.png" alt="Fly, Birdie." style="max-width:220px;width:70%;height:auto;margin:0 auto;display:block;">
+  </div>
+
+  <div class="trophy-row" id="trophyRow"></div>
+  <div class="trophy-cap" id="trophyCap" style="margin-bottom:4px;">15 career wins</div>
+  <div class="trophy-cap" id="trophySubCap">💛 JJ Birdies begins in 2026</div>
+
+  <div class="stat-big">
+    <div class="lbl" id="statPotLbl">2026 donations</div>
+    <div class="num mono" id="statPot">$0</div>
+  </div>
+  <div class="stat-small" id="statLifetimeBox">
+    <div class="lbl" id="statLifetimeLbl">Total lifetime donated</div>
+    <div class="num mono" id="statLifetime">$0</div>
+    <div id="yearBreakdown" style="display:none;"></div>
+  </div>
+
+  <div class="sect-t" id="sectRounds">Recent rounds</div>
+  <div id="roundsList"></div>
+
+  <div class="sect-t" id="sectGifts" style="margin-top:28px;">Donation history</div>
+  <div id="giftsList"></div>
+
+  <a href="jj-project.html" class="cta" id="ctaLink">See the full project →</a>
+
+  <footer>
+    <div class="tags2">#JJBirdies #FlyBirdie</div>
+  </footer>
+
+</div>
+
+<script>
+var DB = 'https://jj-project-19847-default-rtdb.firebaseio.com';
+var PRIOR_WINS = 15;
+
+var LANG = {
+  ko: {
+    statPotLbl: '{year}년 기부 적립금', statLifetimeLbl: '총 누적 기부액',
+    sectRounds: '최근 라운드', sectGifts: '기부 기록', ctaLink: '프로젝트 소개 전체 보기 →',
+    emptyRounds: '첫 라운드 기록을 기다리고 있어요',
+    emptyGifts: '아직 전달된 기부가 없어요<br>적립함이 채워지면 여기에 기록될 거예요',
+    emptyData: '데이터를 불러오지 못했어요',
+    birdie: '버디', eagle: '이글+', win: '1위', delivered: '전달',
+    mediaPending: '전달 사진·영상 준비 중',
+    trophyCap: function(n){ return '지금까지의 우승: ' + n + '승'; }, trophySubCap: '💛 JJ Birdies는 2026년부터 시작됩니다'
+  },
+  en: {
+    statPotLbl: '{year} donations', statLifetimeLbl: 'Total lifetime donated',
+    sectRounds: 'Recent rounds', sectGifts: 'Donation history', ctaLink: 'See the full project →',
+    emptyRounds: 'Waiting for the first round',
+    emptyGifts: 'No donations yet<br>They will show up here once the pot is given away',
+    emptyData: 'Could not load data',
+    birdie: 'Birdie', eagle: 'Eagle+', win: '1st place', delivered: 'donated',
+    mediaPending: 'Photo / video coming soon',
+    trophyCap: function(n){ return 'Wins so far: ' + n; }, trophySubCap: '💛 JJ Birdies begins in 2026'
+  },
+  zh: {
+    statPotLbl: '{year}年捐赠积累', statLifetimeLbl: '总累计捐赠',
+    sectRounds: '最近回合', sectGifts: '捐赠记录', ctaLink: '查看项目完整介绍 →',
+    emptyRounds: '正在等待第一轮记录',
+    emptyGifts: '还没有捐赠记录<br>累积金额捐出后会显示在这里',
+    emptyData: '数据加载失败',
+    birdie: '小鸟球', eagle: '老鹰球+', win: '第一名', delivered: '已捐赠',
+    mediaPending: '照片/视频即将上传',
+    trophyCap: function(n){ return '至今为止的胜场：' + n; }, trophySubCap: '💛 JJ Birdies 从 2026 年开始'
+  }
+};
+
+var currentLang = localStorage.getItem('jj_lang') || 'en';
+var lastROUNDS = [];
+var lastGIFTS = [];
+var liveWinCount = 0;
+
+function fmt(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+function toArray(obj){ if (!obj) return []; return Object.keys(obj).map(function(k){ return obj[k]; }); }
+
+function countUp(el, target, duration){
+  var start = performance.now();
+  var from = 0;
+  function tick(now){
+    var progress = Math.min((now - start) / duration, 1);
+    var eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = fmt(from + (target - from) * eased);
+    if (progress < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+function setLang(lang){
+  currentLang = lang;
+  localStorage.setItem('jj_lang', lang);
+  document.querySelectorAll('.langbtn').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-lang') === lang);
+  });
+  document.documentElement.lang = lang;
+  applyStaticText();
+  renderTrophy();
+  render(lastROUNDS, lastGIFTS);
+}
+
+function applyStaticText(){
+  var t = LANG[currentLang];
+  document.getElementById('statPotLbl').textContent = t.statPotLbl.replace('{year}', new Date().getFullYear());
+  document.getElementById('statLifetimeLbl').textContent = t.statLifetimeLbl;
+  document.getElementById('sectRounds').textContent = t.sectRounds;
+  document.getElementById('sectGifts').textContent = t.sectGifts;
+  document.getElementById('ctaLink').textContent = t.ctaLink;
+}
+
+function renderTrophy(){
+  var total = PRIOR_WINS + liveWinCount;
+  document.getElementById('trophyRow').textContent = '🏆'.repeat(total);
+  document.getElementById('trophyCap').textContent = LANG[currentLang].trophyCap(total);
+  document.getElementById('trophySubCap').textContent = LANG[currentLang].trophySubCap;
+}
+
+document.getElementById('statLifetimeBox').addEventListener('click', function(){
+  var el = document.getElementById('yearBreakdown');
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+});
+
+async function loadData(){
+  try{
+    var r1 = await fetch(DB + '/rounds.json').then(function(r){ return r.json(); });
+    var r2 = await fetch(DB + '/gifts.json').then(function(r){ return r.json(); });
+    lastROUNDS = toArray(r1).sort(function(a,b){ return a.date < b.date ? -1 : 1; });
+    lastGIFTS = toArray(r2).sort(function(a,b){ return a.date < b.date ? -1 : 1; });
+    render(lastROUNDS, lastGIFTS);
+  }catch(e){
+    console.error(e);
+    document.getElementById('roundsList').innerHTML = '<div class="empty">' + LANG[currentLang].emptyData + '</div>';
+  }
+}
+
+function render(ROUNDS, GIFTS){
+  var t = LANG[currentLang];
+
+  liveWinCount = ROUNDS.filter(function(r){ return r.win; }).length;
+  renderTrophy();
+
+  var thisYear = String(new Date().getFullYear());
+  var potTotal = ROUNDS.filter(function(r){ return r.date && r.date.slice(0,4) === thisYear; })
+                       .reduce(function(s,r){ return s + r.amount; }, 0);
+  var lifetimeTotal = GIFTS.reduce(function(s,g){ return s + g.amount; }, 0);
+
+  countUp(document.getElementById('statPot'), potTotal, 900);
+  countUp(document.getElementById('statLifetime'), lifetimeTotal, 1200);
+
+  var byYear = {};
+  GIFTS.forEach(function(g){
+    var y = g.date ? g.date.slice(0,4) : '?';
+    byYear[y] = (byYear[y] || 0) + g.amount;
+  });
+  var years = Object.keys(byYear).sort(function(a,b){ return b.localeCompare(a); });
+  var breakdownEl = document.getElementById('yearBreakdown');
+  breakdownEl.innerHTML = years.length
+    ? years.map(function(y){ return '<div class="year-row"><span>'+y+'</span><span>'+fmt(byYear[y])+'</span></div>'; }).join('')
+    : '<div class="year-row"><span>—</span><span>$0</span></div>';
+
+  var roundsList = document.getElementById('roundsList');
+  roundsList.innerHTML = '';
+  if (ROUNDS.length === 0) {
+    roundsList.innerHTML = '<div class="empty">' + t.emptyRounds + '</div>';
+  } else {
+    ROUNDS.slice().reverse().forEach(function(r){
+      var div = document.createElement('div');
+      div.className = 'round';
+      var thumb = r.photo ? '<img src="'+r.photo+'" alt="">' : '⛳';
+      var tags = '';
+      if (r.birdies) tags += '<span class="tag birdie">'+t.birdie+' '+r.birdies+'</span>';
+      if (r.eagles) tags += '<span class="tag birdie">'+t.eagle+' '+r.eagles+'</span>';
+      if (r.win) tags += '<span class="tag win">🏅 '+t.win+'</span>';
+      div.innerHTML =
+        '<div class="thumb">'+thumb+'</div>'+
+        '<div class="info">'+
+          '<div class="date">'+r.date+(r.course ? ' · '+r.course : '')+'</div>'+
+          '<div class="tags">'+tags+'</div>'+
+        '</div>'+
+        '<div class="amt">+'+fmt(r.amount)+'</div>';
+      roundsList.appendChild(div);
+    });
+  }
+
+  var giftsList = document.getElementById('giftsList');
+  giftsList.innerHTML = '';
+  if (GIFTS.length === 0) {
+    giftsList.innerHTML = '<div class="empty">' + t.emptyGifts + '</div>';
+  } else {
+    GIFTS.slice().reverse().forEach(function(g){
+      var card = document.createElement('div');
+      card.className = 'gift';
+      var mediaHtml = t.mediaPending;
+      if (g.media) {
+        mediaHtml = /\.(mp4|webm|mov)$/i.test(g.media)
+          ? '<video src="'+g.media+'" controls></video>'
+          : '<img src="'+g.media+'" alt="">';
+      }
+      card.innerHTML =
+        '<div class="media">'+mediaHtml+'</div>'+
+        '<div class="body">'+
+          '<div class="date">'+g.date+'</div>'+
+          '<div class="org">'+(g.org||'')+'</div>'+
+          '<div class="caption">'+(g.caption||'')+'</div>'+
+          '<div class="amt">'+fmt(g.amount)+' '+t.delivered+'</div>'+
+        '</div>';
+      giftsList.appendChild(card);
+    });
+  }
+}
+
+document.querySelectorAll('.langbtn').forEach(function(b){
+  b.classList.toggle('on', b.getAttribute('data-lang') === currentLang);
+});
+applyStaticText();
+renderTrophy();
+loadData();
+</script>
+</body>
+</html>
