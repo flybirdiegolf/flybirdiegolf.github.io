@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fly, Birdie. — JJ Birdies</title>
+<title>Fly, Birdie.</title>
 <meta name="description" content="Jiwan donates from his own allowance for every birdie. Follow the total as it grows.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
@@ -207,7 +207,6 @@ h1{font-size:44px;line-height:1.05;margin-top:10px;}
     <p id="p1"></p>
     <p id="p2"></p>
     <p id="p3"></p>
-    <p id="p4"></p>
     <div class="quote" id="quote"></div>
     <div class="pics">
       <img src="jj-golf-start.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
@@ -226,7 +225,6 @@ h1{font-size:44px;line-height:1.05;margin-top:10px;}
     </div>
     <div class="bros">
       <div class="bro"><img src="jiwan_avatar_test.jpg" alt="" onerror="this.style.display='none'"><small id="role1"></small><b id="name1"></b><span id="desc1"></span></div>
-      <div class="bro"><img src="jiseok_avatar_test.jpg" alt="" onerror="this.style.display='none'"><small id="role2"></small><b id="name2"></b><span id="desc2"></span></div>
     </div>
   </div>
 
@@ -234,7 +232,7 @@ h1{font-size:44px;line-height:1.05;margin-top:10px;}
 
   <div class="err" id="err" role="status"></div>
   <div class="spacer"></div>
-  <div class="foot">#JJBirdies &nbsp;#FlyBirdie</div>
+  <div class="foot">#FlyBirdie</div>
 
 </div>
 
@@ -256,42 +254,36 @@ var COPY = {
     p1:"I've been volunteering since 2018, before I even started elementary school.\nMaking breakfast for people experiencing homelessness, planting trees, cleaning beaches, sitting with elders living with Alzheimer's.\nI did it for so long that I earned the President's Volunteer Service Award more than once — but back then, I just went along because my parents asked me to.",
     p2:"But strangely, golf — the thing I'd done longest of all — was never like that.\nScores, rankings — same as any kid my age. In the end, every number pointed back to me, and I never once played for someone else.",
     p3:"When I became a high schooler, it started to bother me for the first time.\nI'd already learned how to help others long ago, yet I'd never once brought that into the thing I'm best at.\nSo this time, not because someone told me to, I decided to find my own way.\nDonating a set amount from my own allowance every time I make a birdie — that was the answer I found.",
-    p4:"I asked my younger brother Jiseok to join me.\nHe's volunteered alongside me all this time, so he said yes without hesitation.\nOne brother on the green, the other right beside it — a project where we build one shared purpose, each in his own way. That's JJ Birdies.",
     quote:'“Until now, I helped the world with my parents’ support. Now, I want to try doing it on my own.”',
     rules:'Birdie $5 · Eagle $20 · Hole-in-one $100', err:'Could not load the latest numbers' },
   ko: { code:'KO', name:'한국어', total:'총 누적 금액', year:'올해 누적 금액', wins:'누적 우승 횟수', open:'나의 나눔 이야기', close:'접기',
     p1:"저는 초등학교에 들어가기 전인 2018년부터 지금까지 봉사를 해오고 있어요.\n홈리스 분들을 위해 아침을 만들고, 나무를 심고, 해변을 청소하고, 알츠하이머를 앓는 어르신들 곁을 지켰어요.\n대통령 봉사상도 여러 번 받을 만큼 오래 이어온 일이었지만, 사실 그땐 부모님이 하자고 하셔서 따라간 거였어요.",
     p2:"그런데 이상하게도, 제가 가장 오래 해온 골프만큼은 한 번도 그렇지 않았어요.\n성적, 순위 — 여느 또래들처럼 저도 그랬어요. 결국 다 저 한 사람을 향한 숫자였고, 누군가를 위해 친 적은 없었죠.",
     p3:"고등학생이 되면서, 처음으로 그게 마음에 걸렸어요.\n남을 돕는 법은 이미 오래전부터 배워왔는데, 정작 제가 제일 잘하는 일에는 그 마음을 한 번도 담아본 적이 없더라고요.\n그래서 이번엔 누가 시켜서가 아니라, 제가 스스로 방법을 찾아보기로 했어요.\n버디를 할 때마다 제 용돈에서 정해진 금액을 기부하는 것, 그게 제가 찾은 답이었어요.",
-    p4:"동생 지석이에게도 같이 하자고 했어요.\n늘 같이 봉사해온 동생이라, 이번에도 망설임 없이 함께해줬고요.\n형은 그린 위에서, 동생은 그 옆에서 — 서로 다른 자리에서 하나의 마음을 만들어가는 프로젝트, 그게 JJ Birdies예요.",
     quote:'“그동안 부모님 도움으로 세상을 도왔다면, 이제는 제 스스로 도와보고 싶어요.”',
     rules:'버디 $5 · 이글 $20 · 홀인원 $100', err:'최신 숫자를 불러오지 못했어요' },
   ja: { code:'JA', name:'日本語', total:'これまでの累計金額', year:'今年の累計金額', wins:'累計優勝回数', open:'私の分かち合いの物語', close:'閉じる',
     p1:"小学校に入る前の2018年から、今までずっとボランティアを続けています。\nホームレスの方々のために朝食を作り、木を植え、ビーチを掃除し、アルツハイマー病のお年寄りに寄り添ってきました。\n大統領ボランティア賞を何度も受けるほど長く続けてきましたが、正直、あの頃は両親に誘われてついていっただけでした。",
     p2:"でも不思議なことに、いちばん長く続けてきたゴルフだけは、一度もそうではありませんでした。\nスコア、ランキング——同世代の子たちと同じように、僕もそうでした。結局すべて自分ひとりに向かう数字で、誰かのために打ったことはありませんでした。",
     p3:"高校生になって、初めてそれが気になりました。\n人を助ける方法はずっと前から学んできたのに、いちばん得意なことには、その気持ちを一度も込めたことがなかったんです。\nだから今回は、誰かに言われたからではなく、自分で方法を探すことにしました。\nバーディーを取るたびに、自分のお小遣いから決まった金額を寄付する。それが僕の見つけた答えでした。",
-    p4:"弟のジソクにも一緒にやろうと言いました。\nいつも一緒にボランティアをしてきた弟なので、今回もためらわず一緒にやってくれました。\n兄はグリーンの上で、弟はそのすぐ隣で——それぞれ違う場所から、ひとつの気持ちを形にしていくプロジェクト。それがJJ Birdiesです。",
     quote:'「これまでは両親の助けで世界を助けてきました。これからは、自分の力でやってみたいです。」',
     rules:'バーディー $5 · イーグル $20 · ホールインワン $100', err:'最新の数字を読み込めませんでした' },
   zh: { code:'ZH', name:'中文', total:'累计金额', year:'今年累计金额', wins:'历年累计冠军次数', open:'我的分享故事', close:'收起',
     p1:"我从2018年，也就是上小学之前，就开始做志愿服务了，一直到现在。\n为无家可归的人做早餐、植树、清理海滩、陪伴患有阿尔茨海默病的老人。\n这件事我坚持了很久，甚至多次获得总统志愿服务奖——但那时候，只是因为父母让我去，我就跟着去了。",
     p2:"但奇怪的是，我坚持最久的高尔夫，却从来不是这样。\n成绩、排名——和同龄人没什么两样。到头来，所有的数字都只指向我自己，我从没有为别人打过一场球。",
     p3:"上高中以后，这件事第一次让我心里过不去。\n帮助别人的方法我早就学会了，可我最擅长的这件事里，却从没放进过这份心意。\n于是这一次，不是因为有人让我做，我决定自己找一个办法。\n每打出一个小鸟球，就从自己的零花钱里捐出一笔固定的钱——这就是我找到的答案。",
-    p4:"我邀请了弟弟 Jiseok 一起加入。\n他一直陪我做志愿服务，这次也毫不犹豫地答应了。\n哥哥在球场上，弟弟在旁边——兄弟俩用各自的方式，共同实现同一份心意，这就是 JJ Birdies。",
     quote:'“如果说以前是靠父母的帮助去帮助这个世界，那么现在，我想靠自己试一试。”',
     rules:'小鸟球 $5 · 老鹰球 $20 · 一杆进洞 $100', err:'无法加载最新数字' },
   th: { code:'TH', name:'ไทย', total:'ยอดสะสมทั้งหมด', year:'ยอดสะสมปีนี้', wins:'จำนวนครั้งที่ชนะสะสม', open:'เรื่องราวการแบ่งปันของผม', close:'ปิด',
     p1:"ฉันทำงานอาสาสมัครตั้งแต่ปี 2018 ก่อนจะเข้าโรงเรียนประถมเสียอีก และทำมาจนถึงทุกวันนี้\nทำอาหารเช้าให้ผู้ไร้บ้าน ปลูกต้นไม้ ทำความสะอาดชายหาด และอยู่เคียงข้างผู้สูงอายุที่เป็นอัลไซเมอร์\nฉันทำมานานจนได้รับรางวัลอาสาสมัครของประธานาธิบดีหลายครั้ง แต่ความจริงตอนนั้นฉันแค่ตามไปเพราะพ่อแม่ชวน",
     p2:"แต่แปลกที่กอล์ฟ ซึ่งเป็นสิ่งที่ฉันทำมานานที่สุด กลับไม่เคยเป็นแบบนั้นเลย\nคะแนน อันดับ — ฉันก็เหมือนเด็กรุ่นเดียวกัน สุดท้ายตัวเลขทั้งหมดชี้กลับมาที่ตัวฉันเอง และฉันไม่เคยตีเพื่อใครเลย",
     p3:"พอขึ้นมัธยมปลาย เป็นครั้งแรกที่เรื่องนี้ติดอยู่ในใจ\nฉันเรียนรู้วิธีช่วยเหลือผู้อื่นมานานแล้ว แต่สิ่งที่ฉันเก่งที่สุดกลับไม่เคยใส่น้ำใจนั้นลงไปเลย\nครั้งนี้ฉันจึงตัดสินใจหาวิธีด้วยตัวเอง ไม่ใช่เพราะใครบอก\nบริจาคเงินจำนวนที่กำหนดจากค่าขนมของตัวเองทุกครั้งที่ทำเบอร์ดี้ นั่นคือคำตอบที่ฉันค้นพบ",
-    p4:"ฉันชวนจีซอก น้องชายมาร่วมด้วย\nน้องทำอาสาสมัครกับฉันมาตลอด จึงตอบตกลงโดยไม่ลังเล\nพี่ชายอยู่บนกรีน น้องชายอยู่ข้างๆ — โปรเจกต์ที่ทั้งสองคนสร้างน้ำใจเดียวกันจากคนละที่ นั่นคือ JJ Birdies",
     quote:'“ที่ผ่านมาฉันช่วยโลกด้วยการสนับสนุนของพ่อแม่ ตอนนี้ฉันอยากลองทำด้วยตัวเอง”',
     rules:'เบอร์ดี้ $5 · อีเกิล $20 · โฮลอินวัน $100', err:'โหลดตัวเลขล่าสุดไม่ได้' },
   es: { code:'ES', name:'Español', total:'Total acumulado', year:'Acumulado este año', wins:'Victorias acumuladas', open:'Mi historia de dar', close:'Cerrar',
     p1:"Hago voluntariado desde 2018, antes de empezar la primaria, y lo sigo haciendo hasta hoy.\nPreparaba desayunos para personas sin hogar, plantaba árboles, limpiaba playas y acompañaba a ancianos con Alzheimer.\nLo hice durante tanto tiempo que recibí varias veces el Premio Presidencial al Servicio Voluntario, pero en ese entonces solo iba porque mis padres me lo pedían.",
     p2:"Pero, curiosamente, el golf —lo que más tiempo llevo haciendo— nunca fue así.\nResultados, rankings, como cualquier chico de mi edad. Al final, todos los números apuntaban a mí, y nunca jugué una sola vez por otra persona.",
     p3:"Al llegar a la preparatoria, por primera vez eso me empezó a incomodar.\nHacía mucho que había aprendido a ayudar a los demás, pero nunca había puesto ese corazón en lo que mejor hago.\nAsí que esta vez, no porque alguien me lo dijera, decidí buscar mi propio camino.\nDonar una cantidad fija de mi propia mesada cada vez que hago un birdie: esa fue la respuesta que encontré.",
-    p4:"Le pedí a mi hermano menor, Jiseok, que se uniera.\nSiempre ha hecho voluntariado conmigo, así que aceptó sin dudar.\nUn hermano en el green y el otro a su lado: un proyecto donde construimos un mismo propósito, cada uno a su manera. Eso es JJ Birdies.",
     quote:'“Hasta ahora ayudé al mundo con el apoyo de mis padres. Ahora quiero intentarlo por mi cuenta.”',
     rules:'Birdie $5 · Eagle $20 · Hoyo en uno $100', err:'No se pudieron cargar los números más recientes' }
 };
@@ -345,7 +337,6 @@ function applyLang(){
   $('p1').textContent = t.p1;
   $('p2').textContent = t.p2;
   $('p3').textContent = t.p3;
-  $('p4').textContent = t.p4;
   $('quote').textContent = t.quote;
   var rr = RULES[lang] || RULES.en;
   $('howTitle').textContent = rr.h;
@@ -358,9 +349,9 @@ function applyLang(){
   if (state.loaded) renderYearList();
   var m = MORE[lang] || MORE.en;
   $('causeH').textContent = m.ch; $('causeP').textContent = m.cp; $('causeB').textContent = m.cb;
-  $('role1').textContent = m.r1; $('role2').textContent = m.r2;
-  $('name1').textContent = m.n1; $('name2').textContent = m.n2;
-  $('desc1').textContent = m.d1; $('desc2').textContent = m.d2;
+  $('role1').textContent = m.r1;
+  $('name1').textContent = m.n1;
+  $('desc1').textContent = m.d1;
   $('igLbl').textContent = m.ig;
   $('langMenu').innerHTML = ORDER.map(function(k){
     return '<button type="button" data-lang="' + k + '"' + (k === lang ? ' class="on"' : '') + '>' +
@@ -386,7 +377,7 @@ document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setMen
 
 
 var RULES = {"en": {"h": "One birdie, one gift", "c": [["Birdie", "When I finish a hole one stroke under par, I share that moment of joy through a donation.", "$5"], ["Eagle & up", "For rarer moments, I put in a little more heart — donating more than a birdie.", "$20"], ["Hole-in-one", "A moment that might happen only a few times in a lifetime. A hole-in-one comes with an especially big donation.", "$100"]]}, "ko": {"h": "버디 하나, 마음 하나", "c": [["버디", "한 홀에서 파보다 한 타 적게 치면, 그 순간의 기쁨을 기부로 나눕니다.", "$5"], ["이글 이상", "더 특별한 순간에는, 더 큰 마음을 담습니다. 버디보다 많은 금액을 기부해요.", "$20"], ["홀인원", "평생 몇 번 없을 순간이니까요. 홀인원을 하면 특별히 큰 기부를 약속합니다.", "$100"]]}, "ja": {"h": "バーディー一つ、気持ち一つ", "c": [["バーディー", "1ホールでパーより1打少なく回ったら、その喜びを寄付で分かち合います。", "$5"], ["イーグル以上", "より特別な瞬間には、より大きな気持ちを込めて、バーディーより多く寄付します。", "$20"], ["ホールインワン", "一生に数回あるかどうかの瞬間だから。ホールインワンをしたら、特別に大きな寄付を約束します。", "$100"]]}, "zh": {"h": "一个小鸟球，一份心意", "c": [["小鸟球", "在一个洞打出比标准杆少一杆的成绩时，我会用捐赠来分享那一刻的喜悦。", "$5"], ["老鹰球以上", "在更特别的时刻，我会投入更多心意——捐出比小鸟球更多的金额。", "$20"], ["一杆进洞", "这是一生难得几次的时刻。打出一杆进洞时，我会承诺一份格外大的捐赠。", "$100"]]}, "th": {"h": "เบอร์ดี้หนึ่งครั้ง น้ำใจหนึ่งดวง", "c": [["เบอร์ดี้", "เมื่อทำสกอร์ต่ำกว่าพาร์หนึ่งสโตรกในหนึ่งหลุม ผมจะแบ่งปันความสุขนั้นด้วยการบริจาค", "$5"], ["อีเกิลขึ้นไป", "ในช่วงเวลาที่พิเศษกว่านั้น ผมจะใส่ใจมากขึ้น และบริจาคมากกว่าเบอร์ดี้", "$20"], ["โฮลอินวัน", "เป็นช่วงเวลาที่อาจเกิดขึ้นไม่กี่ครั้งในชีวิต ถ้าทำโฮลอินวันได้ ผมสัญญาว่าจะบริจาคเป็นพิเศษ", "$100"]]}, "es": {"h": "Un birdie, un gesto", "c": [["Birdie", "Cuando termino un hoyo un golpe bajo par, comparto esa alegría con una donación.", "$5"], ["Eagle o mejor", "En momentos más especiales pongo un poco más de corazón: dono más que por un birdie.", "$20"], ["Hoyo en uno", "Es un momento que quizá ocurra pocas veces en la vida. Un hoyo en uno trae una donación especialmente grande.", "$100"]]}};
-var MORE = {"en": {"ch": "Choosing where it goes, together", "cp": "I propose candidates, then make the final decision after talking it over with my parents and mentors.\nI'll introduce it here as soon as it's decided.", "cb": "Recipient announcement coming soon", "r1": "Player", "r2": "Storyteller", "n1": "Jiwan", "n2": "Jiseok", "d1": "Getting to high school made him start seeing golf from a few different angles. He's trying to play golf that thinks about meaning before score.", "d2": "Records his brother's rounds and helps spread the word about this project. Through content and outreach, he carries his brother's birdies further.", "ig": "Follow on Instagram"}, "ko": {"ch": "기부처는 함께 정해요", "cp": "제가 후보를 제안하고, 부모님과 주변 멘토들과 상의한 뒤 최종 결정해요.\n정해지는 대로 이곳에서 소개할게요.", "cb": "기부처 공개 예정", "r1": "플레이어", "r2": "스토리텔러", "n1": "지완", "n2": "지석", "d1": "고등학교에 올라가면서 골프에 대해 여러 시각으로 생각해보게 됐어요. 스코어보다 스코어가 만드는 의미를 먼저 생각하는 골프를 하려고 합니다.", "d2": "형의 라운드를 기록하고, 이 프로젝트를 사람들에게 알리는 일을 맡고 있어요. 콘텐츠와 홍보로 형의 버디를 더 멀리 전합니다.", "ig": "인스타그램 팔로우"}, "ja": {"ch": "どこに寄付するかは、みんなで決めます", "cp": "私が候補を提案し、両親や周りのメンターと相談して最終決定します。\n決まり次第、ここで紹介します。", "cb": "寄付先は近日公開", "r1": "プレーヤー", "r2": "ストーリーテラー", "n1": "ジワン", "n2": "ジソク", "d1": "高校生になって、ゴルフをいろいろな角度から考えるようになりました。スコアより、スコアが生み出す意味を先に考えるゴルフをしようとしています。", "d2": "兄のラウンドを記録し、このプロジェクトを多くの人に伝える役割を担っています。コンテンツと発信で、兄のバーディーをもっと遠くへ届けます。", "ig": "Instagramをフォロー"}, "zh": {"ch": "一起决定捐赠去向", "cp": "由我提出候选名单，再和父母及身边的导师商量后做最终决定。\n一旦确定，我会在这里介绍。", "cb": "捐赠对象即将公布", "r1": "球员", "r2": "讲述者", "n1": "Jiwan", "n2": "Jiseok", "d1": "升入高中后，他开始从不同角度重新思考高尔夫这件事。比起成绩，他更想先思考成绩背后的意义。", "d2": "负责记录哥哥的比赛，并向大家介绍这个项目。通过内容和传播，把哥哥的小鸟球传得更远。", "ig": "关注 Instagram"}, "th": {"ch": "เลือกผู้รับบริจาคไปด้วยกัน", "cp": "ผมเสนอตัวเลือก แล้วปรึกษาพ่อแม่และที่ปรึกษาก่อนตัดสินใจขั้นสุดท้าย\nเมื่อตัดสินใจแล้วจะแนะนำที่นี่", "cb": "เร็วๆ นี้จะประกาศผู้รับบริจาค", "r1": "ผู้เล่น", "r2": "ผู้เล่าเรื่อง", "n1": "จีวาน", "n2": "จีซอก", "d1": "พอขึ้นมัธยมปลาย เริ่มมองกอล์ฟจากหลายมุม และอยากเล่นกอล์ฟที่คิดถึงความหมายของสกอร์ก่อนตัวเลขสกอร์", "d2": "บันทึกรอบการแข่งของพี่ชายและช่วยเล่าเรื่องโครงการนี้ให้คนรู้จัก ใช้คอนเทนต์และการประชาสัมพันธ์ส่งเบอร์ดี้ของพี่ให้ไปได้ไกลขึ้น", "ig": "ติดตามบน Instagram"}, "es": {"ch": "Elegimos juntos adónde va", "cp": "Yo propongo candidatos y decido al final tras hablarlo con mis padres y mentores.\nLo presentaré aquí en cuanto esté decidido.", "cb": "Próximamente anunciaremos el destino", "r1": "Jugador", "r2": "Narrador", "n1": "Jiwan", "n2": "Jiseok", "d1": "Al llegar a la preparatoria empezó a ver el golf desde varios ángulos. Quiere jugar un golf que piense primero en el significado del resultado y después en la puntuación.", "d2": "Registra las rondas de su hermano y ayuda a dar a conocer este proyecto. Con contenido y difusión, lleva los birdies de su hermano más lejos.", "ig": "Seguir en Instagram"}};
+var MORE = {"en": {"ch": "Choosing where it goes, together", "cp": "I propose candidates, then make the final decision after talking it over with my parents and mentors.\nI'll introduce it here as soon as it's decided.", "cb": "Recipient announcement coming soon", "r1": "Player", "n1": "Jiwan", "d1": "Getting to high school made him start seeing golf from a few different angles. He's trying to play golf that thinks about meaning before score.", "ig": "Follow on Instagram"}, "ko": {"ch": "기부처는 함께 정해요", "cp": "제가 후보를 제안하고, 부모님과 주변 멘토들과 상의한 뒤 최종 결정해요.\n정해지는 대로 이곳에서 소개할게요.", "cb": "기부처 공개 예정", "r1": "플레이어", "n1": "지완", "d1": "고등학교에 올라가면서 골프에 대해 여러 시각으로 생각해보게 됐어요. 스코어보다 스코어가 만드는 의미를 먼저 생각하는 골프를 하려고 합니다.", "ig": "인스타그램 팔로우"}, "ja": {"ch": "どこに寄付するかは、みんなで決めます", "cp": "私が候補を提案し、両親や周りのメンターと相談して最終決定します。\n決まり次第、ここで紹介します。", "cb": "寄付先は近日公開", "r1": "プレーヤー", "n1": "ジワン", "d1": "高校生になって、ゴルフをいろいろな角度から考えるようになりました。スコアより、スコアが生み出す意味を先に考えるゴルフをしようとしています。", "ig": "Instagramをフォロー"}, "zh": {"ch": "一起决定捐赠去向", "cp": "由我提出候选名单，再和父母及身边的导师商量后做最终决定。\n一旦确定，我会在这里介绍。", "cb": "捐赠对象即将公布", "r1": "球员", "n1": "Jiwan", "d1": "升入高中后，他开始从不同角度重新思考高尔夫这件事。比起成绩，他更想先思考成绩背后的意义。", "ig": "关注 Instagram"}, "th": {"ch": "เลือกผู้รับบริจาคไปด้วยกัน", "cp": "ผมเสนอตัวเลือก แล้วปรึกษาพ่อแม่และที่ปรึกษาก่อนตัดสินใจขั้นสุดท้าย\nเมื่อตัดสินใจแล้วจะแนะนำที่นี่", "cb": "เร็วๆ นี้จะประกาศผู้รับบริจาค", "r1": "ผู้เล่น", "n1": "จีวาน", "d1": "พอขึ้นมัธยมปลาย เริ่มมองกอล์ฟจากหลายมุม และอยากเล่นกอล์ฟที่คิดถึงความหมายของสกอร์ก่อนตัวเลขสกอร์", "ig": "ติดตามบน Instagram"}, "es": {"ch": "Elegimos juntos adónde va", "cp": "Yo propongo candidatos y decido al final tras hablarlo con mis padres y mentores.\nLo presentaré aquí en cuanto esté decidido.", "cb": "Próximamente anunciaremos el destino", "r1": "Jugador", "n1": "Jiwan", "d1": "Al llegar a la preparatoria empezó a ver el golf desde varios ángulos. Quiere jugar un golf que piense primero en el significado del resultado y después en la puntuación.", "ig": "Seguir en Instagram"}};
 /* ---------- 연도별 사진 설명 ---------- */
 var YDESC = {"en": ["Planting trees", "Making meals for people experiencing homelessness", "Tidying a garden with my brother Jiseok", "Cleaning up a riverside", "Receiving the President’s Volunteer Service Award", "Planting trees with my brother Jiseok", "Volunteering with the Alzheimer’s Association", "Cleaning up a park", "A volunteer awards ceremony"], "ko": ["나무 심기", "홈리스 분들을 위한 급식 봉사", "동생 지석이와 정원 정리", "강가 정화 활동", "대통령 봉사상 수상", "동생 지석이와 나무 심기", "알츠하이머 협회 봉사", "공원 청소", "봉사 시상식"], "ja": ["植樹", "ホームレスの方々のための食事づくり", "弟のジソクと庭の手入れ", "川辺の清掃活動", "大統領ボランティア賞を受賞", "弟のジソクと植樹", "アルツハイマー協会でのボランティア", "公園の清掃", "ボランティア表彰式"], "zh": ["植树", "为无家可归的人准备餐食", "和弟弟 Jiseok 一起整理花园", "河边清洁活动", "获得总统志愿服务奖", "和弟弟 Jiseok 一起植树", "阿尔茨海默病协会志愿服务", "公园清洁", "志愿服务颁奖典礼"], "th": ["ปลูกต้นไม้", "ทำอาหารให้ผู้ไร้บ้าน", "จัดสวนกับจีซอกน้องชาย", "ทำความสะอาดริมแม่น้ำ", "ได้รับรางวัลอาสาสมัครจากประธานาธิบดี", "ปลูกต้นไม้กับจีซอกน้องชาย", "อาสาสมัครกับสมาคมอัลไซเมอร์", "ทำความสะอาดสวนสาธารณะ", "พิธีมอบรางวัลอาสาสมัคร"], "es": ["Plantando árboles", "Preparando comidas para personas sin hogar", "Arreglando un jardín con mi hermano Jiseok", "Limpiando la orilla de un río", "Recibiendo el Premio Presidencial al Servicio Voluntario", "Plantando árboles con mi hermano Jiseok", "Voluntariado con la Asociación de Alzheimer", "Limpiando un parque", "Una ceremonia de premios al voluntariado"]};
 var YCLOSE = {"en": "Close", "ko": "닫기", "ja": "閉じる", "zh": "关闭", "th": "ปิด", "es": "Cerrar"};
