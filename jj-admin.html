@@ -286,6 +286,14 @@ input[type=date],input[type=text],input[type=number]{
     <p class="msg" id="priorMsg" role="status"></p>
   </div>
 
+  <!-- 응원 메시지 -->
+  <div class="card" id="cheerCard">
+    <div class="card-t" data-i18n="cardTitleCheer"></div>
+    <p style="font-size:12.5px;line-height:1.5;color:var(--ink-soft);margin-bottom:12px;" data-i18n="cheerHint"></p>
+    <p class="msg" id="cheerMsg" role="status"></p>
+    <div class="list" id="cheerList" style="margin-bottom:0;"></div>
+  </div>
+
   <a class="viewlink" href="./"><span data-i18n="viewPublic"></span><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
 
 </div>
@@ -325,6 +333,7 @@ var LANG = {
     saveGift: '추가 기부 저장하기', giftSaved: '저장됐어요. 총 누적 금액에 더해졌어요', errGift: '금액(0보다 큰 숫자)을 입력해주세요',
     recentGifts: '최근 추가 기부', emptyGifts: '아직 추가 기부가 없어요',
     giftDelConfirm: '한 번 더 누르면 삭제', viewPublic: '공개 화면 보기',
+    cardTitleCheer: '받은 응원 메시지', cheerHint: '공개 화면에 바로 올라가요. 이상한 글은 휴지통을 두 번 눌러 지우세요.', emptyCheers: '아직 받은 응원이 없어요',
     sumPot: '{year}년 합계', delAria: '삭제', editAria: '수정'
   },
   en: {
@@ -351,6 +360,7 @@ var LANG = {
     saveGift: 'Save extra donation', giftSaved: 'Saved. Added to the total', errGift: 'Enter an amount greater than 0',
     recentGifts: 'Recent extra donations', emptyGifts: 'No extra donations yet',
     giftDelConfirm: 'Tap again to delete', viewPublic: 'View public page',
+    cardTitleCheer: 'Cheers received', cheerHint: 'They go live right away. To remove a bad one, tap the trash icon twice.', emptyCheers: 'No cheers yet',
     sumPot: '{year} total', delAria: 'Delete', editAria: 'Edit'
   }
 };
@@ -405,7 +415,7 @@ function flash(id, text, isErr){
 var counts = { birdie: 0, eagle: 0, ace: 0 };
 var roundPhoto = null;
 var editKey = null;
-var cache = { rounds: [], extras: [] };
+var cache = { rounds: [], extras: [], cheers: [] };
 var inited = false;
 
 function calcAmount(){
@@ -547,14 +557,24 @@ function renderLists(){
       '<div class="a">' + money(num(g.amount)) + '</div>' +
       '<button type="button" class="icbtn gdel" aria-label="' + esc(t('delAria')) + '">' + ic('trash-2') + '</button></div>';
   }).join('') : '<div class="empty">' + esc(t('emptyGifts')) + '</div>';
+
+  var cEl = $('cheerList');
+  var ch = cache.cheers.slice().sort(function(a,b){ return num(b.ts) - num(a.ts); }).slice(0, 30);
+  cEl.innerHTML = ch.length ? ch.map(function(c){
+    var d = c.ts ? new Date(num(c.ts)).toLocaleDateString() : '';
+    return '<div class="rline" data-ckey="' + esc(c._key) + '">' +
+      '<div class="main"><div class="d">' + esc(c.name) + ' · ' + esc(d) + '</div><div class="tg" style="white-space:pre-line;overflow-wrap:anywhere;">' + esc(c.msg) + '</div></div>' +
+      '<button type="button" class="icbtn cdel" aria-label="' + esc(t('delAria')) + '">' + ic('trash-2') + '</button></div>';
+  }).join('') : '<div class="empty">' + esc(t('emptyCheers')) + '</div>';
 }
 
 async function loadAll(){
   try {
-    var res = await Promise.all([api('GET', '/rounds'), api('GET', '/extras'), api('GET', '/settings/priorWins')]);
+    var res = await Promise.all([api('GET', '/rounds'), api('GET', '/extras'), api('GET', '/settings/priorWins'), api('GET', '/cheers').catch(function(){ return null; })]);
     if (document.activeElement !== $('priorWins')) $('priorWins').value = (typeof res[2] === 'number') ? res[2] : DEFAULT_PRIOR;
     cache.rounds = toList(res[0]);
     cache.extras = toList(res[1]);
+    cache.cheers = toList(res[3]);
     renderSummary();
     renderLists();
   } catch(e){ console.error(e); flash('roundMsg', t('errLoad') + e.message, true); }
@@ -646,6 +666,21 @@ async function deleteGift(btn, key){
   } catch(e){ flash('giftMsg', t('errSave') + e.message, true); }
 }
 
+async function deleteCheer(btn, key){
+  if (!btn.classList.contains('armed')){
+    btn.classList.add('armed');
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function(){ btn.classList.remove('armed'); }, 4000);
+    flash('cheerMsg', t('giftDelConfirm'), false);
+    return;
+  }
+  try {
+    await api('DELETE', '/cheers/' + encodeURIComponent(key));
+    flash('cheerMsg', t('deleted'), false);
+    await loadAll();
+  } catch(e){ flash('cheerMsg', t('errSave') + e.message, true); }
+}
+
 /* ---------- 시작 ---------- */
 function init(){
   if (inited) return;
@@ -688,6 +723,12 @@ function init(){
     var b = e.target.closest('.gdel');
     if (!b) return;
     deleteGift(b, b.closest('.rline').getAttribute('data-gkey'));
+  });
+
+  $('cheerList').addEventListener('click', function(e){
+    var b = e.target.closest('.cdel');
+    if (!b) return;
+    deleteCheer(b, b.closest('.rline').getAttribute('data-ckey'));
   });
 
   applyLang();
