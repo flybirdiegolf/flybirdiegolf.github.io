@@ -148,6 +148,15 @@ h1{font-size:44px;line-height:1.05;margin-top:10px;}
 .clist .ci b{font-size:16px;color:var(--ink);display:block;margin-bottom:2px;}
 .clist .ci span{font-size:17px;line-height:1.55;color:var(--ink);overflow-wrap:anywhere;white-space:pre-line;}
 .clist .ci small{display:block;font-size:14px;color:var(--muted);margin-top:4px;}
+.clist .ci{position:relative;}
+.clist .ci .acts{position:absolute;top:8px;right:8px;display:flex;gap:4px;}
+.clist .ci .acts button{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:none;border-radius:10px;background:rgba(255,255,255,.75);color:var(--ink);cursor:pointer;}
+.clist .ci .acts button.armed{background:var(--coral);color:var(--coral-ink);}
+.clist .ci.mine b{padding-right:92px;}
+.clist .ci textarea{min-height:80px;margin-top:6px;}
+.clist .ci .ebtns{display:flex;gap:8px;margin-top:8px;}
+.clist .ci .ebtns button{flex:1;min-height:44px;border:none;border-radius:12px;font-size:17px;font-weight:600;cursor:pointer;background:#fff;color:var(--ink);}
+.clist .ci .ebtns button.pri{background:var(--coral);color:var(--coral-ink);}
 .clist .empty{font-size:16px;color:var(--muted);}
 .igbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;background:var(--forest);color:var(--bg);font-size:18px;font-weight:600;text-decoration:none;}
 .spacer{flex-grow:1;}
@@ -167,6 +176,8 @@ h1{font-size:44px;line-height:1.05;margin-top:10px;}
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
     <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
     <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></symbol>
+    <symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="i-trophy" viewBox="0 0 24 24">
       <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/>
@@ -550,14 +561,17 @@ document.addEventListener('visibilitychange', function(){ if (!document.hidden) 
 
 /* ---------- 응원 메시지 ---------- */
 var CHEER = {
- en:{t:'Cheer Jiwan on',s:'Leave a short message. Every birdie becomes a gift, and your words keep him going.',n:'Your name',m:'Your message',b:'Send cheer',ok:'Thank you! Your cheer is up.',e1:'Please write a name and a message.',e2:'Please wait a moment before sending another one.',e3:'Could not send. Please try again.',em:'Be the first to cheer.',sending:'Sending...'},
- ko:{t:'지완이에게 응원 한마디',s:'짧은 메시지를 남겨 주세요. 버디 하나가 기부가 되고, 여러분의 말이 지완이를 계속 뛰게 해요.',n:'이름',m:'응원 메시지',b:'응원 보내기',ok:'감사합니다! 응원이 올라갔어요.',e1:'이름과 메시지를 적어 주세요.',e2:'잠시 후에 다시 보내 주세요.',e3:'보내지 못했어요. 다시 시도해 주세요.',em:'첫 번째 응원을 남겨 주세요.',sending:'보내는 중...'},
- ja:{t:'ジワンに応援メッセージ',s:'短いメッセージを残してください。バーディーひとつが寄付になり、みなさんの言葉が力になります。',n:'お名前',m:'応援メッセージ',b:'応援を送る',ok:'ありがとうございます！応援が届きました。',e1:'お名前とメッセージを入力してください。',e2:'少し待ってからもう一度送ってください。',e3:'送信できませんでした。もう一度お試しください。',em:'最初の応援を送ってください。',sending:'送信中...'},
- zh:{t:'给Jiwan加油',s:'留下一句话吧。每一个小鸟球都会变成一份捐赠，你的话会让他继续前进。',n:'你的名字',m:'加油留言',b:'发送加油',ok:'谢谢！你的留言已发布。',e1:'请填写名字和留言。',e2:'请稍等一会儿再发送。',e3:'发送失败，请重试。',em:'来留下第一条加油吧。',sending:'发送中...'},
- th:{t:'ส่งกำลังใจให้จีวาน',s:'เขียนข้อความสั้นๆ ได้เลย เบอร์ดี้ทุกลูกคือการให้ และคำของคุณคือแรงใจ',n:'ชื่อของคุณ',m:'ข้อความให้กำลังใจ',b:'ส่งกำลังใจ',ok:'ขอบคุณครับ! ข้อความของคุณขึ้นแล้ว',e1:'กรุณากรอกชื่อและข้อความ',e2:'กรุณารอสักครู่แล้วส่งอีกครั้ง',e3:'ส่งไม่สำเร็จ กรุณาลองใหม่',em:'เป็นคนแรกที่ส่งกำลังใจ',sending:'กำลังส่ง...'},
- es:{t:'Anima a Jiwan',s:'Deja un mensaje corto. Cada birdie se vuelve una donación y tus palabras lo impulsan.',n:'Tu nombre',m:'Tu mensaje',b:'Enviar ánimo',ok:'¡Gracias! Tu mensaje ya está publicado.',e1:'Escribe un nombre y un mensaje.',e2:'Espera un momento antes de enviar otro.',e3:'No se pudo enviar. Inténtalo de nuevo.',em:'Sé el primero en animar.',sending:'Enviando...'}
+ en:{sv:'Save',cn:'Cancel',cf:'Tap again to delete', t:'Cheer Jiwan on',s:'Leave a short message. Every birdie becomes a gift, and your words keep him going.',n:'Your name',m:'Your message',b:'Send cheer',ok:'Thank you! Your cheer is up.',e1:'Please write a name and a message.',e2:'Please wait a moment before sending another one.',e3:'Could not send. Please try again.',em:'Be the first to cheer.',sending:'Sending...'},
+ ko:{sv:'저장',cn:'취소',cf:'한 번 더 누르면 삭제', t:'지완이에게 응원 한마디',s:'짧은 메시지를 남겨 주세요. 버디 하나가 기부가 되고, 여러분의 말이 지완이를 계속 뛰게 해요.',n:'이름',m:'응원 메시지',b:'응원 보내기',ok:'감사합니다! 응원이 올라갔어요.',e1:'이름과 메시지를 적어 주세요.',e2:'잠시 후에 다시 보내 주세요.',e3:'보내지 못했어요. 다시 시도해 주세요.',em:'첫 번째 응원을 남겨 주세요.',sending:'보내는 중...'},
+ ja:{sv:'保存',cn:'キャンセル',cf:'もう一度タップで削除', t:'ジワンに応援メッセージ',s:'短いメッセージを残してください。バーディーひとつが寄付になり、みなさんの言葉が力になります。',n:'お名前',m:'応援メッセージ',b:'応援を送る',ok:'ありがとうございます！応援が届きました。',e1:'お名前とメッセージを入力してください。',e2:'少し待ってからもう一度送ってください。',e3:'送信できませんでした。もう一度お試しください。',em:'最初の応援を送ってください。',sending:'送信中...'},
+ zh:{sv:'保存',cn:'取消',cf:'再点一次即删除', t:'给Jiwan加油',s:'留下一句话吧。每一个小鸟球都会变成一份捐赠，你的话会让他继续前进。',n:'你的名字',m:'加油留言',b:'发送加油',ok:'谢谢！你的留言已发布。',e1:'请填写名字和留言。',e2:'请稍等一会儿再发送。',e3:'发送失败，请重试。',em:'来留下第一条加油吧。',sending:'发送中...'},
+ th:{sv:'บันทึก',cn:'ยกเลิก',cf:'แตะอีกครั้งเพื่อลบ', t:'ส่งกำลังใจให้จีวาน',s:'เขียนข้อความสั้นๆ ได้เลย เบอร์ดี้ทุกลูกคือการให้ และคำของคุณคือแรงใจ',n:'ชื่อของคุณ',m:'ข้อความให้กำลังใจ',b:'ส่งกำลังใจ',ok:'ขอบคุณครับ! ข้อความของคุณขึ้นแล้ว',e1:'กรุณากรอกชื่อและข้อความ',e2:'กรุณารอสักครู่แล้วส่งอีกครั้ง',e3:'ส่งไม่สำเร็จ กรุณาลองใหม่',em:'เป็นคนแรกที่ส่งกำลังใจ',sending:'กำลังส่ง...'},
+ es:{sv:'Guardar',cn:'Cancelar',cf:'Toca otra vez para borrar', t:'Anima a Jiwan',s:'Deja un mensaje corto. Cada birdie se vuelve una donación y tus palabras lo impulsan.',n:'Tu nombre',m:'Tu mensaje',b:'Enviar ánimo',ok:'¡Gracias! Tu mensaje ya está publicado.',e1:'Escribe un nombre y un mensaje.',e2:'Espera un momento antes de enviar otro.',e3:'No se pudo enviar. Inténtalo de nuevo.',em:'Sé el primero en animar.',sending:'Enviando...'}
 };
 var cheers = [];
+var editingKey = null;
+function mineKeys(){ try { return JSON.parse(localStorage.getItem('jj_cheer_mine') || '[]'); } catch(e){ return []; } }
+function addMine(k){ try { var a = mineKeys(); a.push(k); localStorage.setItem('jj_cheer_mine', JSON.stringify(a.slice(-50))); } catch(e){} }
 function applyCheerLang(){
   var c = CHEER[lang] || CHEER.en;
   $('chT').textContent = c.t; $('chS').textContent = c.s;
@@ -565,12 +579,17 @@ function applyCheerLang(){
   $('chBtn').textContent = c.b;
   renderCheers();
 }
+function ic(n){ return '<svg class="ic" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; }
 function renderCheers(){
   var c = CHEER[lang] || CHEER.en;
+  if (editingKey) return;
   if (!cheers.length){ $('chList').innerHTML = '<div class="empty">' + esc(c.em) + '</div>'; return; }
+  var mine = mineKeys();
   $('chList').innerHTML = cheers.map(function(x){
     var d = x.ts ? new Date(x.ts).toLocaleDateString(lang === 'zh' ? 'zh-CN' : lang) : '';
-    return '<div class="ci"><b>' + esc(x.name) + '</b><span>' + esc(x.msg) + '</span><small>' + esc(d) + '</small></div>';
+    var own = mine.indexOf(x._key) >= 0;
+    return '<div class="ci' + (own ? ' mine' : '') + '" data-k="' + esc(x._key) + '"><b>' + esc(x.name) + '</b><span>' + esc(x.msg) + '</span><small>' + esc(d) + '</small>' +
+      (own ? '<div class="acts"><button type="button" class="ced" aria-label="edit">' + ic('pencil') + '</button><button type="button" class="cdl" aria-label="delete">' + ic('trash-2') + '</button></div>' : '') + '</div>';
   }).join('');
 }
 async function loadCheers(){
@@ -578,10 +597,47 @@ async function loadCheers(){
     var r = await fetch(DB + '/cheers.json?orderBy=%22%24key%22&limitToLast=30');
     if (!r.ok) return;
     var o = await r.json();
-    cheers = listOf(o).sort(function(a,b){ return num(b.ts) - num(a.ts); });
+    cheers = (o && typeof o === 'object' ? Object.keys(o).filter(function(k){ return o[k] && typeof o[k] === 'object'; }).map(function(k){ return Object.assign({_key:k}, o[k]); }) : [])
+      .sort(function(a,b){ return num(b.ts) - num(a.ts); });
     renderCheers();
   } catch(e){ console.error(e); }
 }
+$('chList').addEventListener('click', async function(e){
+  var c = CHEER[lang] || CHEER.en;
+  var card = e.target.closest('.ci'); if (!card) return;
+  var key = card.getAttribute('data-k');
+  if (mineKeys().indexOf(key) < 0) return;
+  var item = cheers.filter(function(x){ return x._key === key; })[0];
+  if (e.target.closest('.ced') && item){
+    editingKey = key;
+    card.querySelector('.acts').remove();
+    card.querySelector('span').outerHTML = '<textarea maxlength="140" id="chEdit">' + esc(item.msg) + '</textarea>';
+    card.querySelector('small').insertAdjacentHTML('afterend', '<div class="ebtns"><button type="button" class="cc">' + esc(c.cn) + '</button><button type="button" class="pri cs">' + esc(c.sv) + '</button></div>');
+    $('chEdit').focus();
+  } else if (e.target.closest('.cc')){
+    editingKey = null; renderCheers();
+  } else if (e.target.closest('.cs')){
+    var v = $('chEdit').value.trim().slice(0,140);
+    if (!v) return;
+    try {
+      var r = await fetch(DB + '/cheers/' + encodeURIComponent(key) + '.json', { method:'PATCH', body: JSON.stringify({ msg: v }) });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      editingKey = null; await loadCheers();
+    } catch(err){ console.error(err); $('chNote').textContent = c.e3; }
+  } else if (e.target.closest('.cdl')){
+    var b = e.target.closest('.cdl');
+    if (!b.classList.contains('armed')){
+      b.classList.add('armed'); clearTimeout(b._t);
+      b._t = setTimeout(function(){ b.classList.remove('armed'); }, 4000);
+      $('chNote').textContent = c.cf; return;
+    }
+    try {
+      var r2 = await fetch(DB + '/cheers/' + encodeURIComponent(key) + '.json', { method:'DELETE' });
+      if (!r2.ok) throw new Error('HTTP ' + r2.status);
+      $('chNote').textContent = ''; await loadCheers();
+    } catch(err){ console.error(err); $('chNote').textContent = c.e3; }
+  }
+});
 $('chMsg').addEventListener('input', function(){ $('chCnt').textContent = this.value.length + ' / 140'; });
 $('chSend').addEventListener('click', async function(){
   var c = CHEER[lang] || CHEER.en;
@@ -594,6 +650,7 @@ $('chSend').addEventListener('click', async function(){
   try {
     var r = await fetch(DB + '/cheers.json', { method:'POST', body: JSON.stringify({ name:name, msg:msg, ts:Date.now() }) });
     if (!r.ok) throw new Error('HTTP ' + r.status);
+    try { var pj = await r.json(); if (pj && pj.name) addMine(pj.name); } catch(e){}
     try { localStorage.setItem('jj_cheer_ts', String(Date.now())); } catch(e){}
     $('chMsg').value = ''; $('chCnt').textContent = '0 / 140';
     $('chNote').textContent = c.ok;
