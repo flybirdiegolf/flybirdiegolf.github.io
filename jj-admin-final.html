@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Fly Birdie — Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&family=Noto+Sans+KR:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#DCE8ED; --bg-2:#CFE0E7; --card:#FFFFFF;
+  --navy:#0F1F2C; --ink:#0F1F2C; --ink-soft:#3d5666;
+  --teal:#1F6673; --teal-soft:#CBE3E8;
+  --gold:#B9822A; --gold-bg:#F5D89A; --gold-text:#5c4110;
+  --line:rgba(15,31,44,.16);
+  --red:#B23B3B; --red-bg:#F6DEDE;
+  --ic-size:20px; --ic-stroke:1.75;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;}
+h1{font-family:'Noto Serif KR',serif;}
+.mono{font-family:'Space Mono',monospace;}
+.wrap{max-width:440px;margin:0 auto;padding:24px 18px 60px;}
+button{font-family:inherit;}
+
+/* 아이콘: 화면 전체에서 크기·선 굵기 동일 */
+.ic{
+  width:var(--ic-size);height:var(--ic-size);flex-shrink:0;
+  fill:none;stroke:currentColor;stroke-width:var(--ic-stroke);
+  stroke-linecap:round;stroke-linejoin:round;
+}
+
+.langbar{display:flex;justify-content:center;gap:6px;margin-bottom:16px;}
+.langbtn{
+  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.04em;
+  background:#fff;border:1px solid var(--line);color:var(--ink-soft);
+  padding:6px 12px;border-radius:99px;cursor:pointer;
+}
+.langbtn.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700;}
+
+/* PIN 게이트 */
+#gate{position:fixed;inset:0;background:var(--navy);display:flex;align-items:center;justify-content:center;z-index:999;padding:24px;}
+#gate .box{background:var(--card);border-radius:16px;padding:28px 24px;max-width:320px;width:100%;text-align:center;}
+#gate .lockic{display:flex;justify-content:center;color:var(--teal);margin-bottom:10px;}
+#gate h1{font-size:18px;color:var(--navy);margin-bottom:6px;}
+#gate p{font-size:12.5px;color:var(--ink-soft);margin-bottom:18px;}
+#pinInput{width:100%;font-family:'Space Mono',monospace;font-size:22px;letter-spacing:8px;text-align:center;padding:12px;border:1.5px solid var(--line);border-radius:10px;margin-bottom:12px;}
+#pinBtn{width:100%;padding:13px;background:var(--navy);color:#fff;border:none;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;}
+#gate p#pinErr{color:var(--red);font-size:12px;margin:10px 0 0;display:none;}
+
+.head{text-align:center;margin-bottom:18px;}
+.head .mark{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:700;}
+.head h1{font-size:20px;margin-top:4px;}
+
+/* 요약 */
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;}
+.sum div{background:var(--card);border-radius:12px;padding:12px 6px;text-align:center;box-shadow:0 1px 3px rgba(15,31,44,.06);}
+.sum small{display:block;font-size:10.5px;color:var(--ink-soft);margin-bottom:4px;line-height:1.3;}
+.sum b{font-family:'Space Mono',monospace;font-size:15px;color:var(--navy);}
+
+.card{background:var(--card);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(15,31,44,.06);}
+.card.editing{box-shadow:0 0 0 2px var(--teal);}
+.card-t{font-weight:700;font-size:14.5px;margin-bottom:14px;}
+label.lbl{font-size:11.5px;color:var(--ink-soft);display:block;margin-bottom:5px;}
+input[type=date],input[type=text],input[type=number]{
+  width:100%;padding:10px 12px;border:1.3px solid var(--line);border-radius:8px;
+  font-size:14px;font-family:inherit;color:var(--ink);background:#fff;
+}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
+
+/* 버디/이글/홀인원 카운터 */
+.step{display:flex;align-items:center;justify-content:space-between;background:var(--bg-2);border-radius:10px;padding:10px 12px;margin-bottom:8px;}
+.step .nm{font-weight:700;font-size:14px;}
+.step .nm small{display:block;font-weight:400;font-size:11px;color:var(--ink-soft);}
+.step .ctl{display:flex;align-items:center;gap:14px;}
+.step .sbtn{width:40px;height:40px;border-radius:50%;border:none;background:var(--navy);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.step output{font-family:'Space Mono',monospace;font-size:24px;min-width:34px;text-align:center;}
+
+.winbox{
+  display:flex;align-items:center;gap:10px;background:var(--gold-bg);border-radius:8px;
+  padding:11px 13px;margin:14px 0;cursor:pointer;color:var(--gold-text);font-size:13px;font-weight:600;
+}
+.winbox input{width:18px;height:18px;accent-color:var(--navy);}
+
+.upload{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  border:1.6px dashed var(--line);border-radius:8px;padding:14px;text-align:center;
+  color:var(--ink-soft);font-size:12.5px;cursor:pointer;position:relative;overflow:hidden;
+}
+.upload input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.prevrow{display:none;align-items:center;gap:10px;margin-top:8px;}
+.prevrow.on{display:flex;}
+.prevrow img{width:72px;height:72px;object-fit:cover;border-radius:8px;}
+.linkbtn{
+  display:inline-flex;align-items:center;gap:6px;background:none;border:none;color:var(--ink-soft);
+  font-size:12.5px;cursor:pointer;padding:6px 4px;text-decoration:underline;
+}
+.fieldgap{margin-bottom:14px;}
+
+.amtrow{
+  display:flex;justify-content:space-between;align-items:baseline;background:var(--bg-2);
+  border-radius:8px;padding:11px 14px;margin:14px 0;
+}
+.amtrow span:first-child{font-size:12.5px;color:var(--ink-soft);}
+.amtrow span:last-child{font-family:'Space Mono',monospace;font-size:21px;font-weight:700;color:var(--navy);}
+
+.btnrow{display:flex;gap:8px;}
+.savebtn{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px;background:var(--navy);color:#fff;border:none;border-radius:10px;
+  font-weight:700;font-size:14px;cursor:pointer;
+}
+.savebtn:disabled{opacity:.5;}
+.ghostbtn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 16px;background:#fff;color:var(--ink);border:1.3px solid var(--line);border-radius:10px;
+  font-weight:700;font-size:13.5px;cursor:pointer;
+}
+.ghostbtn.danger{color:var(--red);border-color:var(--red);}
+.ghostbtn.danger.armed{background:var(--red);color:#fff;}
+.msg{text-align:center;font-size:12.5px;margin-top:10px;color:var(--teal);min-height:18px;}
+.msg.err{color:var(--red);}
+
+.toggle-link{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--ink-soft);cursor:pointer;margin:6px 0 18px;background:none;border:none;width:100%;}
+
+.recent{font-size:11px;color:var(--ink-soft);margin:0 0 8px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;}
+.list{background:var(--card);border-radius:12px;padding:4px 14px;margin-bottom:20px;box-shadow:0 1px 3px rgba(15,31,44,.06);}
+.rline{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);}
+.rline:last-child{border-bottom:none;}
+.rline.rowedit{cursor:pointer;}
+.rline .main{flex:1;min-width:0;}
+.rline .d{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.rline .tg{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;}
+.pill{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--teal-soft);color:var(--teal);display:inline-flex;align-items:center;gap:4px;}
+.pill.win{background:var(--gold-bg);color:var(--gold-text);padding-left:5px;}
+.rline .a{font-family:'Space Mono',monospace;font-size:13px;font-weight:700;white-space:nowrap;}
+.icbtn{background:none;border:none;color:var(--ink-soft);cursor:pointer;display:flex;align-items:center;padding:6px;border-radius:8px;}
+.icbtn.armed{background:var(--red);color:#fff;}
+.empty{font-size:12.5px;color:var(--ink-soft);padding:14px 0;text-align:center;}
+.viewlink{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--teal);font-size:13px;font-weight:700;text-decoration:none;margin-top:6px;}
+</style>
+</head>
+<body>
+
+<!-- Lucide 아이콘 스프라이트 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></symbol>
+    <symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="i-medal" viewBox="0 0 24 24">
+      <path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/>
+      <path d="M11 12 5.12 2.2"/><path d="m13 12 5.88-9.8"/><path d="M8 7h8"/><circle cx="12" cy="17" r="5"/><path d="M12 18v-2h-.5"/>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  </defs>
+</svg>
+
+<div id="gate">
+  <div class="box">
+    <div class="lockic"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></div>
+    <h1>Fly Birdie</h1>
+    <p data-i18n="gateDesc"></p>
+    <input type="password" id="pinInput" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+    <button id="pinBtn" data-i18n="pinBtn"></button>
+    <p id="pinErr" data-i18n="pinErr"></p>
+  </div>
+</div>
+
+<div class="wrap" id="main" style="display:none;">
+
+  <div id="authbar" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:14px;">
+    <span id="authStatus" style="font-size:13px;color:var(--ink-soft);"></span>
+    <button id="authBtn" style="margin-left:auto;padding:8px 14px;background:var(--navy);color:#fff;border:none;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;"></button>
+  </div>
+
+  <div class="langbar">
+    <button class="langbtn" data-lang="ko" onclick="setLang('ko')">한국어</button>
+    <button class="langbtn" data-lang="en" onclick="setLang('en')">EN</button>
+  </div>
+
+  <div class="head">
+    <div class="mark">Fly Birdie · Admin</div>
+    <h1 data-i18n="headTitle"></h1>
+  </div>
+
+  <div class="sum">
+    <div><small id="sumPotLbl"></small><b id="sumPot">$0</b></div>
+    <div><small data-i18n="sumLife"></small><b id="sumLife">$0</b></div>
+    <div><small data-i18n="sumPending"></small><b id="sumPending">$0</b></div>
+  </div>
+
+  <!-- 라운드 입력 / 수정 (같은 폼) -->
+  <div class="card" id="roundCard">
+    <div class="card-t" id="roundTitle"></div>
+
+    <div class="row2">
+      <div><label class="lbl" for="rDate" data-i18n="lblDate"></label><input type="date" id="rDate"></div>
+      <div><label class="lbl" for="rCourse" data-i18n="lblCourse"></label><input type="text" id="rCourse" data-i18n-ph="coursePh"></div>
+    </div>
+
+    <div class="step" data-k="birdie">
+      <div class="nm"><span data-i18n="birdie"></span><small>$5</small></div>
+      <div class="ctl">
+        <button type="button" class="sbtn" data-d="-1" data-i18n-aria="minus"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>
+        <output id="c-birdie">0</output>
+        <button type="button" class="sbtn" data-d="1" data-i18n-aria="plus"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+      </div>
+    </div>
+    <div class="step" data-k="eagle">
+      <div class="nm"><span data-i18n="eagle"></span><small>$20</small></div>
+      <div class="ctl">
+        <button type="button" class="sbtn" data-d="-1" data-i18n-aria="minus"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>
+        <output id="c-eagle">0</output>
+        <button type="button" class="sbtn" data-d="1" data-i18n-aria="plus"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+      </div>
+    </div>
+    <div class="step" data-k="ace">
+      <div class="nm"><span data-i18n="ace"></span><small>$100</small></div>
+      <div class="ctl">
+        <button type="button" class="sbtn" data-d="-1" data-i18n-aria="minus"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>
+        <output id="c-ace">0</output>
+        <button type="button" class="sbtn" data-d="1" data-i18n-aria="plus"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+      </div>
+    </div>
+
+    <label class="winbox">
+      <input type="checkbox" id="winChk">
+      <svg class="ic" aria-hidden="true"><use href="#i-medal"/></svg>
+      <span data-i18n="winLabel"></span>
+    </label>
+
+    <label class="lbl" data-i18n="lblPhoto"></label>
+    <div class="upload">
+      <svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg>
+      <span data-i18n="uploadLabel"></span>
+      <input type="file" accept="image/*" id="photoInput">
+    </div>
+    <div class="prevrow" id="photoRow">
+      <img id="photoPrev" alt="">
+      <button type="button" class="linkbtn" id="photoRemove"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span data-i18n="removePhoto"></span></button>
+    </div>
+
+    <div class="amtrow"><span data-i18n="lblAmt"></span><span id="roundAmt">$0</span></div>
+
+    <div class="btnrow">
+      <button type="button" class="savebtn" id="saveRound"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span id="saveRoundLbl"></span></button>
+      <button type="button" class="ghostbtn" id="cancelEdit" style="display:none;"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span data-i18n="cancel"></span></button>
+    </div>
+    <div class="btnrow" id="delRow" style="display:none;margin-top:8px;">
+      <button type="button" class="ghostbtn danger" id="delRound" style="flex:1;"><svg class="ic" aria-hidden="true"><use href="#i-trash-2"/></svg><span id="delRoundLbl"></span></button>
+    </div>
+    <p class="msg" id="roundMsg" role="status"></p>
+  </div>
+
+  <div class="recent" data-i18n="recentLabel"></div>
+  <div class="list" id="recentList"></div>
+
+  <button type="button" class="toggle-link" id="showGift"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="showGift"></span></button>
+
+  <!-- 추가 기부 입력 -->
+  <div class="card" id="giftCard" style="display:none;">
+    <div class="card-t" data-i18n="cardTitleGift"></div>
+    <p style="font-size:12.5px;line-height:1.5;color:var(--ink-soft);margin-bottom:12px;" data-i18n="giftHint"></p>
+    <div class="row2">
+      <div><label class="lbl" for="gDate" data-i18n="lblDate"></label><input type="date" id="gDate"></div>
+      <div><label class="lbl" for="gAmt" data-i18n="lblGiftAmt"></label><input type="number" id="gAmt" min="0" step="1" inputmode="decimal" placeholder="0"></div>
+    </div>
+    <div class="fieldgap"><label class="lbl" for="gOrg" data-i18n="lblOrg"></label><input type="text" id="gOrg" data-i18n-ph="orgPh"></div>
+    <button type="button" class="savebtn" id="saveGift" style="width:100%;"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg><span data-i18n="saveGift"></span></button>
+    <p class="msg" id="giftMsg" role="status"></p>
+
+    <div class="recent" style="margin-top:18px;" data-i18n="recentGifts"></div>
+    <div class="list" id="giftList" style="margin-bottom:0;"></div>
+  </div>
+
+  <!-- 우승 횟수 -->
+  <div class="card" id="winsCard">
+    <div class="card-t" data-i18n="cardTitleWins"></div>
+    <p style="font-size:12.5px;line-height:1.5;color:var(--ink-soft);margin-bottom:12px;" data-i18n="winsHint"></p>
+    <label class="lbl" for="priorWins" data-i18n="lblPrior"></label>
+    <input type="number" id="priorWins" min="0" step="1" inputmode="numeric">
+    <button type="button" class="savebtn" id="savePrior" style="width:100%;margin-top:10px;"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="savePrior"></span></button>
+    <p class="msg" id="priorMsg" role="status"></p>
+  </div>
+
+  <!-- 응원 메시지 -->
+  <div class="card" id="cheerCard">
+    <div class="card-t" data-i18n="cardTitleCheer"></div>
+    <p style="font-size:12.5px;line-height:1.5;color:var(--ink-soft);margin-bottom:12px;" data-i18n="cheerHint"></p>
+    <p class="msg" id="cheerMsg" role="status"></p>
+    <div class="list" id="cheerList" style="margin-bottom:0;"></div>
+  </div>
+
+  <a class="viewlink" href="./"><span data-i18n="viewPublic"></span><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+/* ============================================================
+   비밀번호는 여기서 바꾸세요 (4자리)
+   주의: 이 PIN은 화면을 가리는 가벼운 잠금일 뿐, 데이터베이스 보안이 아닙니다.
+   ============================================================ */
+var PIN = '1234';
+var DB = 'https://jj-project-19847-default-rtdb.firebaseio.com';
+/* ============================================================
+   관리자 인증 (Firebase Authentication · Google 로그인)
+   - 기록 저장(쓰기)은 관리자 Google 계정 로그인 상태에서만 됩니다.
+   - 아래 apiKey / appId는 Firebase 콘솔에서 복사해 넣으세요.
+     콘솔 → jj-project-19847 → 프로젝트 설정 → 일반 → 내 앱 → 웹 앱
+   ============================================================ */
+var FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyC8xJacIdQRZVFjM1S-XUzSCIs_TpcUEPQ',
+  authDomain: 'jj-project-19847.firebaseapp.com',
+  databaseURL: DB,
+  projectId: 'jj-project-19847',
+  appId: '1:378839120211:web:5d5747b861eb6eefc889a6'
+};
+var ADMIN_EMAIL = 'yhw5210@gmail.com';
+var authUser = null;
+try { firebase.initializeApp(FIREBASE_CONFIG); } catch(e){ console.warn('firebase init', e); }
+function isAdmin(){ return !!(authUser && authUser.email === ADMIN_EMAIL); }
+async function adminToken(){
+  if (!isAdmin()) return null;
+  try { return await authUser.getIdToken(); } catch(e){ return null; }
+}
+function renderAuth(){
+  var st = $('authStatus'), btn = $('authBtn');
+  if (!st || !btn) return;
+  if (isAdmin()){ st.textContent = t('authOk') + ' · ' + authUser.email; btn.textContent = t('authLogout'); }
+  else if (authUser){ st.textContent = t('authWrong'); btn.textContent = t('authLogout'); }
+  else { st.textContent = t('authNeed'); btn.textContent = t('authLogin'); }
+}
+function authAction(){
+  if (!window.firebase || !firebase.auth) return;
+  if (authUser){ firebase.auth().signOut(); return; }
+  var provider = new firebase.auth.GoogleAuthProvider();
+  firebase.auth().signInWithPopup(provider).catch(function(e){ alert(e.message); });
+}
+var DEFAULT_PRIOR = 19;
+var RATE = { birdie: 5, eagle: 20, ace: 100, win: 0 };
+
+var LANG = {
+  ko: {
+    authLogin: 'Google로 로그인', authLogout: '로그아웃', authNeed: '기록을 저장하려면 관리자 Google 로그인이 필요해요', authOk: '관리자로 로그인됨', authWrong: '이 계정으로는 저장할 수 없어요 (관리자 계정으로 로그인해 주세요)',
+    gateDesc: '가족만 들어올 수 있는 입력 페이지예요', pinBtn: '입장', pinErr: '비밀번호가 틀렸어요',
+    headTitle: '기록 입력하기',
+    sumLife: '총 누적 금액', sumPending: '추가 기부 합계',
+    lblDate: '날짜', lblCourse: '코스', coursePh: 'OO 컨트리클럽',
+    birdie: '버디', eagle: '이글', ace: '홀인원', plus: '하나 늘리기', minus: '하나 줄이기',
+    winLabel: '이번 대회 1위',
+    lblPhoto: '스코어 사진 (선택)', uploadLabel: '탭해서 사진 올리기', removePhoto: '사진 지우기',
+    lblAmt: '이번 적립 금액',
+    roundNew: '라운드 기록하기', roundEdit: '기록 수정하기',
+    saveRound: '저장하기', saveEdit: '수정 저장', saving: '저장 중...', cancel: '취소',
+    delRound: '이 기록 삭제', delConfirm: '정말 삭제할까요? 한 번 더 누르세요',
+    savedNew: '저장됐어요. 공개 화면 숫자가 바로 바뀝니다', savedEdit: '수정됐어요. 공개 화면 숫자도 같이 바뀝니다',
+    deleted: '삭제됐어요',
+    errDate: '날짜를 골라주세요', errEmpty: '버디·이글·홀인원 또는 1위 중 하나는 입력해야 해요',
+    errSave: '저장 실패: ', errLoad: '불러오기 실패: ',
+    recentLabel: '최근 기록 (탭하면 수정·삭제)',
+    emptyRounds: '아직 입력한 기록이 없어요',
+    showGift: '추가 기부 입력하기', cardTitleGift: '추가 기부 (다른 사람이 낸 기부)', giftHint: '입력하면 총 누적 금액과 그해 금액에 바로 더해져요.',
+    lblGiftAmt: '금액 ($)', lblOrg: '누가 (선택)', orgPh: '예: 할머니',
+    cardTitleWins: '누적 우승 횟수', winsHint: '시합 기록을 쓰기 전까지 우승한 횟수예요. 메인 화면의 우승 횟수는 이 숫자에 시합 기록의 1위 횟수를 더해서 보여줘요.', lblPrior: '지금까지 우승 횟수 (기록 입력 전)', savePrior: '우승 횟수 저장하기', priorSaved: '저장됐어요. 메인 화면에 바로 반영돼요', errPrior: '0 이상의 숫자를 입력해주세요',
+    saveGift: '추가 기부 저장하기', giftSaved: '저장됐어요. 총 누적 금액에 더해졌어요', errGift: '금액(0보다 큰 숫자)을 입력해주세요',
+    recentGifts: '최근 추가 기부', emptyGifts: '아직 추가 기부가 없어요',
+    giftDelConfirm: '한 번 더 누르면 삭제', viewPublic: '공개 화면 보기',
+    cardTitleCheer: '받은 응원 메시지', cheerHint: '공개 화면에 바로 올라가요. 이상한 글은 휴지통을 두 번 눌러 지우세요.', emptyCheers: '아직 받은 응원이 없어요',
+    sumPot: '{year}년 합계', delAria: '삭제', editAria: '수정'
+  },
+  en: {
+    authLogin: 'Sign in with Google', authLogout: 'Sign out', authNeed: 'Sign in with the admin Google account to save records', authOk: 'Signed in as admin', authWrong: 'This account cannot save records (please use the admin account)',
+    gateDesc: 'Family-only page for logging records', pinBtn: 'Enter', pinErr: 'Wrong PIN',
+    headTitle: 'Log a Record',
+    sumLife: 'Total raised', sumPending: 'Extra donations',
+    lblDate: 'Date', lblCourse: 'Course', coursePh: 'Course name',
+    birdie: 'Birdie', eagle: 'Eagle', ace: 'Hole-in-one', plus: 'Add one', minus: 'Remove one',
+    winLabel: 'Finished 1st this tournament',
+    lblPhoto: 'Score photo (optional)', uploadLabel: 'Tap to add a photo', removePhoto: 'Remove photo',
+    lblAmt: 'Amount raised this round',
+    roundNew: 'Log a Round', roundEdit: 'Edit Record',
+    saveRound: 'Save', saveEdit: 'Save changes', saving: 'Saving...', cancel: 'Cancel',
+    delRound: 'Delete this record', delConfirm: 'Really delete? Tap again',
+    savedNew: 'Saved. The public numbers update right away', savedEdit: 'Updated. The public numbers update too',
+    deleted: 'Deleted',
+    errDate: 'Please pick a date', errEmpty: 'Enter at least one birdie, eagle, hole-in-one or a win',
+    errSave: 'Save failed: ', errLoad: 'Load failed: ',
+    recentLabel: 'Recent records (tap to edit or delete)',
+    emptyRounds: 'No records yet',
+    showGift: 'Add an extra donation', cardTitleGift: 'Extra donation (given by someone else)', giftHint: 'It is added to the total and to that year right away.',
+    lblGiftAmt: 'Amount ($)', lblOrg: 'From (optional)', orgPh: 'e.g. Grandma',
+    cardTitleWins: 'Career wins', winsHint: 'Wins before you started logging rounds. The main screen shows this number plus the 1st-place rounds you log.', lblPrior: 'Wins so far (before logging rounds)', savePrior: 'Save wins', priorSaved: 'Saved. The main screen updates right away', errPrior: 'Enter a number, 0 or more',
+    saveGift: 'Save extra donation', giftSaved: 'Saved. Added to the total', errGift: 'Enter an amount greater than 0',
+    recentGifts: 'Recent extra donations', emptyGifts: 'No extra donations yet',
+    giftDelConfirm: 'Tap again to delete', viewPublic: 'View public page',
+    cardTitleCheer: 'Cheers received', cheerHint: 'They go live right away. To remove a bad one, tap the trash icon twice.', emptyCheers: 'No cheers yet',
+    sumPot: '{year} total', delAria: 'Delete', editAria: 'Edit'
+  }
+};
+
+var lang = 'ko';
+try { lang = localStorage.getItem('jj_admin_lang') || 'ko'; } catch(e){}
+if (!LANG[lang]) lang = 'ko';
+function t(k){ return (LANG[lang] && LANG[lang][k]) || LANG.ko[k] || k; }
+
+/* ---------- 유틸 ---------- */
+function $(id){ return document.getElementById(id); }
+function qsa(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function num(v){ var n = Number(v); return isFinite(n) ? n : 0; }
+function money(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+function ic(name){ return '<svg class="ic" aria-hidden="true"><use href="#i-' + name + '"/></svg>'; }
+function safeImg(u){ return typeof u === 'string' && /^data:image\//.test(u) ? u : null; }
+function todayStr(){
+  var d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function toList(obj){
+  if (!obj || typeof obj !== 'object') return [];
+  return Object.keys(obj).filter(function(k){ return obj[k] && typeof obj[k] === 'object'; })
+    .map(function(k){ return Object.assign({_key: k}, obj[k]); });
+}
+function byDateDesc(a, b){
+  var da = String(a.date || ''), db = String(b.date || '');
+  if (da !== db) return da < db ? 1 : -1;
+  return a._key < b._key ? 1 : -1;
+}
+async function api(method, path, body){
+  var opt = { method: method, headers: {'Content-Type':'application/json'} };
+  if (body !== undefined) opt.body = JSON.stringify(body);
+  var url = DB + path + '.json';
+  if (method !== 'GET'){
+    var tok = await adminToken();
+    if (!tok) throw new Error(t('authNeed'));
+    url += '?auth=' + encodeURIComponent(tok);
+  }
+  var r = await fetch(url, opt);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+function flash(id, text, isErr){
+  var el = $(id);
+  el.textContent = text;
+  el.className = 'msg' + (isErr ? ' err' : '');
+  clearTimeout(el._t);
+  el._t = setTimeout(function(){ el.textContent = ''; }, isErr ? 5000 : 3500);
+}
+
+/* ---------- 상태 ---------- */
+var counts = { birdie: 0, eagle: 0, ace: 0 };
+var roundPhoto = null;
+var editKey = null;
+var cache = { rounds: [], extras: [], cheers: [] };
+var inited = false;
+
+function calcAmount(){
+  return counts.birdie * RATE.birdie + counts.eagle * RATE.eagle + counts.ace * RATE.ace + ($('winChk').checked ? RATE.win : 0);
+}
+
+/* ---------- 언어 ---------- */
+function setLang(l){
+  lang = l;
+  try { localStorage.setItem('jj_admin_lang', l); } catch(e){}
+  applyLang();
+}
+function applyLang(){
+  document.documentElement.lang = lang;
+  qsa('[data-i18n]').forEach(function(el){ el.textContent = t(el.getAttribute('data-i18n')); });
+  qsa('[data-i18n-ph]').forEach(function(el){ el.placeholder = t(el.getAttribute('data-i18n-ph')); });
+  qsa('[data-i18n-aria]').forEach(function(el){ el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
+  qsa('.langbtn').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-lang') === lang); });
+  $('sumPotLbl').textContent = t('sumPot').replace('{year}', new Date().getFullYear());
+  refreshForm();
+  renderLists();
+  renderAuth();
+}
+
+/* ---------- 폼 ---------- */
+function refreshForm(){
+  ['birdie','eagle','ace'].forEach(function(k){ $('c-' + k).textContent = counts[k]; });
+  $('roundAmt').textContent = money(calcAmount());
+  $('roundTitle').textContent = editKey ? t('roundEdit') : t('roundNew');
+  $('saveRoundLbl').textContent = editKey ? t('saveEdit') : t('saveRound');
+  $('roundCard').classList.toggle('editing', !!editKey);
+  $('cancelEdit').style.display = editKey ? 'flex' : 'none';
+  $('delRow').style.display = editKey ? 'flex' : 'none';
+  disarm($('delRound'), $('delRoundLbl'), t('delRound'));
+  setPhotoPreview('photoRow', 'photoPrev', roundPhoto);
+}
+function setPhotoPreview(rowId, imgId, url){
+  var ok = safeImg(url);
+  $(rowId).classList.toggle('on', !!ok);
+  if (ok) $(imgId).src = ok; else $(imgId).removeAttribute('src');
+}
+function resetRoundForm(){
+  editKey = null;
+  counts = { birdie: 0, eagle: 0, ace: 0 };
+  roundPhoto = null;
+  $('winChk').checked = false;
+  $('rDate').value = todayStr();
+  var last = ''; try { last = localStorage.getItem('jj_last_course') || ''; } catch(e){}
+  $('rCourse').value = last;
+  $('photoInput').value = '';
+  refreshForm();
+}
+function loadIntoForm(r){
+  editKey = r._key;
+  counts = { birdie: num(r.birdies), eagle: num(r.eagles), ace: num(r.aces) };
+  roundPhoto = safeImg(r.photo);
+  $('winChk').checked = !!r.win;
+  $('rDate').value = r.date || todayStr();
+  $('rCourse').value = r.course || '';
+  $('photoInput').value = '';
+  refreshForm();
+  $('roundMsg').textContent = '';
+  $('roundCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* 삭제 버튼: 두 번 눌러야 실행 */
+function disarm(btn, lblEl, text){
+  btn.classList.remove('armed');
+  clearTimeout(btn._t);
+  if (lblEl) lblEl.textContent = text;
+}
+function arm(btn, lblEl, text){
+  btn.classList.add('armed');
+  if (lblEl) lblEl.textContent = text;
+  clearTimeout(btn._t);
+  btn._t = setTimeout(function(){ refreshForm(); renderLists(); }, 4000);
+}
+
+/* ---------- 사진 ---------- */
+function bindPhoto(inputId, onData){
+  $(inputId).addEventListener('change', function(){
+    var file = this.files && this.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(e){
+      var img = new Image();
+      img.onload = function(){
+        var scale = Math.min(1, 480 / img.width);
+        var c = document.createElement('canvas');
+        c.width = Math.round(img.width * scale);
+        c.height = Math.round(img.height * scale);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        onData(c.toDataURL('image/jpeg', 0.6));
+        refreshForm();
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ---------- 목록·요약 ---------- */
+function renderSummary(){
+  var thisYear = String(new Date().getFullYear());
+  var year = 0, total = 0, extras = 0;
+  cache.rounds.forEach(function(r){
+    var a = num(r.amount); total += a;
+    if (String(r.date || '').slice(0,4) === thisYear) year += a;
+  });
+  cache.extras.forEach(function(g){
+    var a = num(g.amount); total += a; extras += a;
+    if (String(g.date || '').slice(0,4) === thisYear) year += a;
+  });
+  $('sumPot').textContent = money(year);
+  $('sumLife').textContent = money(total);
+  $('sumPending').textContent = money(extras);
+}
+
+function renderLists(){
+  var rEl = $('recentList');
+  var rounds = cache.rounds.slice().sort(byDateDesc).slice(0, 10);
+  rEl.innerHTML = rounds.length ? rounds.map(function(r){
+    var tags = '';
+    if (num(r.birdies)) tags += '<span class="pill">' + t('birdie') + ' ' + num(r.birdies) + '</span>';
+    if (num(r.eagles))  tags += '<span class="pill">' + t('eagle') + ' ' + num(r.eagles) + '</span>';
+    if (num(r.aces))    tags += '<span class="pill">' + t('ace') + ' ' + num(r.aces) + '</span>';
+    if (r.win)          tags += '<span class="pill win">' + ic('medal') + '1</span>';
+    if (safeImg(r.photo)) tags += '<span class="pill">' + ic('camera') + '</span>';
+    return '<div class="rline rowedit" data-key="' + esc(r._key) + '">' +
+      '<div class="main"><div class="d">' + esc(r.date) + (r.course ? ' · ' + esc(r.course) : '') + '</div><div class="tg">' + tags + '</div></div>' +
+      '<div class="a">+' + money(num(r.amount)) + '</div>' +
+      '<span class="icbtn" aria-label="' + esc(t('editAria')) + '">' + ic('pencil') + '</span></div>';
+  }).join('') : '<div class="empty">' + esc(t('emptyRounds')) + '</div>';
+
+  var gEl = $('giftList');
+  var gifts = cache.extras.slice().sort(byDateDesc).slice(0, 5);
+  gEl.innerHTML = gifts.length ? gifts.map(function(g){
+    return '<div class="rline" data-gkey="' + esc(g._key) + '">' +
+      '<div class="main"><div class="d">' + esc(g.date) + (g.name ? ' · ' + esc(g.name) : '') + '</div></div>' +
+      '<div class="a">' + money(num(g.amount)) + '</div>' +
+      '<button type="button" class="icbtn gdel" aria-label="' + esc(t('delAria')) + '">' + ic('trash-2') + '</button></div>';
+  }).join('') : '<div class="empty">' + esc(t('emptyGifts')) + '</div>';
+
+  var cEl = $('cheerList');
+  var ch = cache.cheers.slice().sort(function(a,b){ return num(b.ts) - num(a.ts); }).slice(0, 30);
+  cEl.innerHTML = ch.length ? ch.map(function(c){
+    var d = c.ts ? new Date(num(c.ts)).toLocaleDateString() : '';
+    return '<div class="rline" data-ckey="' + esc(c._key) + '">' +
+      '<div class="main"><div class="d">' + esc(c.name) + ' · ' + esc(d) + '</div><div class="tg" style="white-space:pre-line;overflow-wrap:anywhere;">' + esc(c.msg) + '</div></div>' +
+      '<button type="button" class="icbtn cdel" aria-label="' + esc(t('delAria')) + '">' + ic('trash-2') + '</button></div>';
+  }).join('') : '<div class="empty">' + esc(t('emptyCheers')) + '</div>';
+}
+
+async function loadAll(){
+  try {
+    var res = await Promise.all([api('GET', '/rounds'), api('GET', '/extras'), api('GET', '/settings/priorWins'), api('GET', '/cheers').catch(function(){ return null; })]);
+    if (document.activeElement !== $('priorWins')) $('priorWins').value = (typeof res[2] === 'number') ? res[2] : DEFAULT_PRIOR;
+    cache.rounds = toList(res[0]);
+    cache.extras = toList(res[1]);
+    cache.cheers = toList(res[3]);
+    renderSummary();
+    renderLists();
+  } catch(e){ console.error(e); flash('roundMsg', t('errLoad') + e.message, true); }
+}
+
+/* ---------- 저장 / 삭제 ---------- */
+async function saveRound(){
+  var date = $('rDate').value;
+  if (!date){ flash('roundMsg', t('errDate'), true); return; }
+  var hasWin = $('winChk').checked;
+  if (counts.birdie + counts.eagle + counts.ace === 0 && !hasWin){ flash('roundMsg', t('errEmpty'), true); return; }
+
+  var entry = {
+    date: date,
+    course: $('rCourse').value.trim(),
+    birdies: counts.birdie,
+    eagles: counts.eagle,
+    aces: counts.ace,
+    win: hasWin,
+    amount: calcAmount(),
+    photo: roundPhoto || null
+  };
+  var btn = $('saveRound'), wasEdit = !!editKey;
+  btn.disabled = true; $('saveRoundLbl').textContent = t('saving');
+  try {
+    if (wasEdit) await api('PUT', '/rounds/' + encodeURIComponent(editKey), entry);
+    else await api('POST', '/rounds', entry);
+    try { localStorage.setItem('jj_last_course', entry.course); } catch(e){}
+    resetRoundForm();
+    flash('roundMsg', t(wasEdit ? 'savedEdit' : 'savedNew'), false);
+    await loadAll();
+  } catch(e){
+    flash('roundMsg', t('errSave') + e.message, true);
+  }
+  btn.disabled = false; refreshForm();
+}
+
+async function deleteRound(){
+  var btn = $('delRound');
+  if (!btn.classList.contains('armed')){ arm(btn, $('delRoundLbl'), t('delConfirm')); return; }
+  try {
+    await api('DELETE', '/rounds/' + encodeURIComponent(editKey));
+    resetRoundForm();
+    flash('roundMsg', t('deleted'), false);
+    await loadAll();
+  } catch(e){ flash('roundMsg', t('errSave') + e.message, true); }
+}
+
+async function savePrior(){
+  var n = parseInt($('priorWins').value, 10);
+  if (!(n >= 0)){ flash('priorMsg', t('errPrior'), true); return; }
+  var btn = $('savePrior');
+  btn.disabled = true;
+  try {
+    await api('PUT', '/settings/priorWins', n);
+    flash('priorMsg', t('priorSaved'), false);
+  } catch(e){ flash('priorMsg', t('errSave') + e.message, true); }
+  btn.disabled = false;
+}
+
+async function saveGift(){
+  var amount = parseFloat($('gAmt').value);
+  var date = $('gDate').value;
+  if (!(amount > 0) || !date){ flash('giftMsg', t('errGift'), true); return; }
+  var entry = { date: date, name: $('gOrg').value.trim(), amount: amount };
+  var btn = $('saveGift');
+  btn.disabled = true;
+  try {
+    await api('POST', '/extras', entry);
+    $('gOrg').value = ''; $('gAmt').value = '';
+    flash('giftMsg', t('giftSaved'), false);
+    await loadAll();
+  } catch(e){ flash('giftMsg', t('errSave') + e.message, true); }
+  btn.disabled = false;
+}
+
+async function deleteGift(btn, key){
+  if (!btn.classList.contains('armed')){
+    btn.classList.add('armed');
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function(){ btn.classList.remove('armed'); }, 4000);
+    flash('giftMsg', t('giftDelConfirm'), false);
+    return;
+  }
+  try {
+    await api('DELETE', '/extras/' + encodeURIComponent(key));
+    flash('giftMsg', t('deleted'), false);
+    await loadAll();
+  } catch(e){ flash('giftMsg', t('errSave') + e.message, true); }
+}
+
+async function deleteCheer(btn, key){
+  if (!btn.classList.contains('armed')){
+    btn.classList.add('armed');
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function(){ btn.classList.remove('armed'); }, 4000);
+    flash('cheerMsg', t('giftDelConfirm'), false);
+    return;
+  }
+  try {
+    await api('DELETE', '/cheers/' + encodeURIComponent(key));
+    flash('cheerMsg', t('deleted'), false);
+    await loadAll();
+  } catch(e){ flash('cheerMsg', t('errSave') + e.message, true); }
+}
+
+/* ---------- 시작 ---------- */
+function init(){
+  if (inited) return;
+  inited = true;
+
+  $('gDate').value = todayStr();
+  resetRoundForm();
+
+  qsa('.step').forEach(function(row){
+    var k = row.getAttribute('data-k');
+    qsa('.step[data-k="' + k + '"] .sbtn').forEach(function(b){
+      b.addEventListener('click', function(){
+        counts[k] = Math.max(0, counts[k] + Number(b.getAttribute('data-d')));
+        refreshForm();
+      });
+    });
+  });
+  $('winChk').addEventListener('change', refreshForm);
+  bindPhoto('photoInput', function(u){ roundPhoto = u; });
+  $('photoRemove').addEventListener('click', function(){ roundPhoto = null; $('photoInput').value = ''; refreshForm(); });
+
+  $('saveRound').addEventListener('click', saveRound);
+  $('cancelEdit').addEventListener('click', function(){ resetRoundForm(); $('roundMsg').textContent = ''; });
+  $('delRound').addEventListener('click', deleteRound);
+  $('saveGift').addEventListener('click', saveGift);
+  $('savePrior').addEventListener('click', savePrior);
+  $('showGift').addEventListener('click', function(){
+    var c = $('giftCard');
+    c.style.display = c.style.display === 'none' ? 'block' : 'none';
+  });
+
+  $('recentList').addEventListener('click', function(e){
+    var row = e.target.closest('.rline[data-key]');
+    if (!row) return;
+    var key = row.getAttribute('data-key');
+    var r = cache.rounds.filter(function(x){ return x._key === key; })[0];
+    if (r) loadIntoForm(r);
+  });
+  $('giftList').addEventListener('click', function(e){
+    var b = e.target.closest('.gdel');
+    if (!b) return;
+    deleteGift(b, b.closest('.rline').getAttribute('data-gkey'));
+  });
+
+  $('cheerList').addEventListener('click', function(e){
+    var b = e.target.closest('.cdel');
+    if (!b) return;
+    deleteCheer(b, b.closest('.rline').getAttribute('data-ckey'));
+  });
+
+  applyLang();
+  loadAll();
+}
+
+/* PIN 게이트 */
+function showMain(){
+  $('gate').style.display = 'none';
+  $('main').style.display = 'block';
+  init();
+}
+function checkPin(){
+  if ($('pinInput').value === PIN){
+    try { localStorage.setItem('jj_admin_ok', '1'); } catch(e){}
+    showMain();
+  } else {
+    $('pinErr').style.display = 'block';
+  }
+}
+$('pinBtn').addEventListener('click', checkPin);
+$('authBtn').addEventListener('click', authAction);
+if (window.firebase && firebase.auth){
+  firebase.auth().onAuthStateChanged(function(u){ authUser = u; renderAuth(); });
+}
+$('pinInput').addEventListener('keydown', function(e){ if (e.key === 'Enter') checkPin(); });
+applyLang();
+var remembered = false;
+try { remembered = localStorage.getItem('jj_admin_ok') === '1'; } catch(e){}
+if (remembered) showMain();
+</script>
+</body>
+</html>
